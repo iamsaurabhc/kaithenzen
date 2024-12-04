@@ -2,20 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --primary: #3b312c;
+    --secondary: #484278;
+    --accent: #7a3625;
+    --background: #faf2ed;
+    --dark-accent: #0c0349;
+  }
+
+  body {
+    @apply bg-background;
+    @apply text-primary;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .heading-xl {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-tight;
+    font-family: 'ITC Bauhaus', sans-serif;
+  }
+  
+  .heading-lg {
+    @apply text-3xl md:text-4xl lg:text-5xl leading-tight;
+    font-family: 'ITC Bauhaus', sans-serif;
+  }
+  
+  .body-text {
+    @apply text-lg leading-relaxed;
+    font-family: 'Futura', sans-serif;
+  }
+  
+  .hero-background {
+    @apply absolute inset-0;
+    background-image: url('/spiral-staircase.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+    animation: zoomInOut 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
 }
+
+@keyframes zoomInOut {
+  0% {
+    transform: scale(1.8);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(2.2);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0.1;
+  }
+}
+

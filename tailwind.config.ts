@@ -9,8 +9,15 @@ export default {
   theme: {
     extend: {
       colors: {
+        primary: "var(--primary)",
+        secondary: "var(--secondary)",
+        accent: "var(--accent)",
         background: "var(--background)",
-        foreground: "var(--foreground)",
+        'dark-accent': "var(--dark-accent)",
+      },
+      fontFamily: {
+        'bauhaus': ['ITC Bauhaus', 'sans-serif'],
+        'futura': ['Futura', 'sans-serif'],
       },
     },
   },
