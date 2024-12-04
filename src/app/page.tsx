@@ -2,25 +2,30 @@
 
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' }
+    transition: { 
+      duration: 0.6, 
+      ease: 'easeOut',
+      delay: 2.0
+    }
   }
 };
 
 const slideIn = {
-  hidden: { y: 60, opacity: 0 },  // Changed from x: -60 to y: 60
+  hidden: { y: 60, opacity: 0 },
   visible: {
-    y: 0,                         // Changed from x: 0 to y: 0
+    y: 0,
     opacity: 1,
     transition: { 
       duration: 0.2, 
       ease: "easeOut",
-      delay: 0.8
+      delay: 0.3
     }
   }
 };
@@ -48,7 +53,7 @@ const textWriting = {
     opacity: 1,
     transition: {
       staggerChildren: 0.03,
-      delayChildren: 1.2
+      delayChildren: 0.7
     }
   }
 };
@@ -63,8 +68,33 @@ const letterAnimation = {
   }
 };
 
+const heroBackgroundStyle = {
+  backgroundImage: `url('/new-bg.jpeg')`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+  opacity: 0.15,
+};
+
+
+
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+
+  // Create a preload image function
+  const preloadImage = () => {
+    const img: HTMLImageElement = new window.Image();
+    img.src = '/new-bg.jpeg';
+    img.onload = () => setIsImageLoaded(true);
+  };
+
+  // Add useEffect to trigger preload
+  useEffect(() => {
+    if (isClient) {
+      preloadImage();
+    }
+  }, [isClient]);
 
   useEffect(() => {
     setIsClient(true);
@@ -78,29 +108,27 @@ export default function Home() {
     <div className="min-h-screen">
       <motion.section 
         initial="hidden"
-        animate="visible"
+        animate={isImageLoaded ? "visible" : "hidden"}
         className="h-screen relative overflow-hidden bg-background"
       >
-        <div className="hero-background" />
+        <div 
+          className="absolute inset-0" 
+          style={heroBackgroundStyle}
+        />
 
         <div className="container-custom relative z-10 h-full flex flex-col justify-center">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-            <motion.h1 
-              variants={containerReveal}
-              initial="hidden"
-              animate="visible"
-              className="heading-xl mb-8 font-bold tracking-tight flex flex-wrap justify-center gap-x-2"
-            >
-              <motion.span variants={textReveal} className="text-primary">
-                Kai
-              </motion.span>
-              <motion.span variants={textReveal} className="text-secondary">
-                Then
-              </motion.span>
-              <motion.span variants={textReveal} className="text-primary">
-                Zen
-              </motion.span>
-            </motion.h1>
+            <div className="mb-8">
+              <Image 
+                src="/logo.png" 
+                alt="Kai Then Zen Logo" 
+                className="h-32 md:h-40 lg:h-48 w-auto"
+                width={480}
+                height={480}
+                priority
+                onLoad={() => setIsImageLoaded(true)}
+              />
+            </div>
 
             <motion.div variants={slideIn} className="mb-10">
               <span>
