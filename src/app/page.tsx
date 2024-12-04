@@ -30,22 +30,22 @@ const slideIn = {
   }
 };
 
-const textReveal = {
-  hidden: { y: 100, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }  // Custom cubic-bezier for smooth motion
-  }
-};
+// const textReveal = {
+//   hidden: { y: 100, opacity: 0 },
+//   visible: {
+//     y: 0,
+//     opacity: 1,
+//     transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }  // Custom cubic-bezier for smooth motion
+//   }
+// };
 
-const containerReveal = {
-  visible: {
-    transition: {
-      staggerChildren: 0.1  // Adds 0.2s delay between each child animation
-    }
-  }
-};
+// const containerReveal = {
+//   visible: {
+//     transition: {
+//       staggerChildren: 0.1  // Adds 0.2s delay between each child animation
+//     }
+//   }
+// };
 
 const textWriting = {
   hidden: { opacity: 0 },
