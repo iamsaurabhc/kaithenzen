@@ -146,17 +146,17 @@ export default function Home() {
 
             <motion.div 
               variants={fadeIn}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center"
+              className="flex flex-row gap-3 sm:gap-6 items-center justify-center w-full"
             >
               <a 
                 href="#contact" 
-                className="px-8 py-4 bg-primary text-background rounded-lg hover:bg-primary/90 transition-colors text-center font-medium"
+                className="flex-1 max-w-[160px] px-4 sm:px-8 py-3 sm:py-4 bg-primary text-background rounded-lg hover:bg-primary/90 transition-colors text-center text-sm sm:text-base font-medium"
               >
                 Get Started
               </a>
               <a 
                 href="#about" 
-                className="px-8 py-4 bg-background border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors text-center font-medium"
+                className="flex-1 max-w-[160px] px-4 sm:px-8 py-3 sm:py-4 bg-background border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors text-center text-sm sm:text-base font-medium"
               >
                 Learn More
               </a>
