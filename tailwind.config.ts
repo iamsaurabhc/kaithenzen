@@ -19,6 +19,9 @@ export default {
         'bauhaus': ['ITC Bauhaus', 'sans-serif'],
         'futura': ['Futura', 'sans-serif'],
       },
+      spacing: {
+        'safe': 'env(safe-area-inset-top)'
+      }
     },
   },
   plugins: [],

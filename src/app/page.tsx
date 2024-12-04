@@ -40,7 +40,7 @@ const slideIn = {
 // };
 
 // const containerReveal = {
-//   visible: {
+//   visible: { 
 //     transition: {
 //       staggerChildren: 0.1  // Adds 0.2s delay between each child animation
 //     }
@@ -66,14 +66,6 @@ const letterAnimation = {
       duration: 0.5
     }
   }
-};
-
-const heroBackgroundStyle = {
-  backgroundImage: `url('/new-bg.jpeg')`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  backgroundRepeat: 'no-repeat',
-  opacity: 0.15,
 };
 
 
@@ -109,11 +101,10 @@ export default function Home() {
       <motion.section 
         initial="hidden"
         animate={isImageLoaded ? "visible" : "hidden"}
-        className="h-screen relative overflow-hidden bg-background"
+        className="h-screen relative overflow-hidden bg-background min-h-[-webkit-fill-available]"
       >
         <div 
-          className="absolute inset-0" 
-          style={heroBackgroundStyle}
+          className="absolute inset-0 pt-safe hero-background" 
         />
 
         <div className="container-custom relative z-10 h-full flex flex-col justify-center">
@@ -130,9 +121,9 @@ export default function Home() {
               />
             </div>
 
-            <motion.div variants={slideIn} className="mb-10">
+            <motion.div variants={slideIn} className="mb-10" style={{ textTransform: 'uppercase', fontFamily: 'futura' }}>
               <span>
-                STRATEGIC BRAND DEVELOPMENT
+                Mindful Brand Consultancy
               </span>
             </motion.div>
 
