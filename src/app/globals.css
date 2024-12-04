@@ -39,7 +39,7 @@
   
   .hero-background {
     @apply absolute inset-0;
-    background-image: url('/spiral-staircase.jpg');
+    background-image: url('/new-bg.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
