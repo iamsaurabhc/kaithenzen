@@ -3,6 +3,7 @@
 import Navbar from '@/components/Navbar';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -85,6 +86,16 @@ export default function Services() {
         className="pt-24 pb-16 relative overflow-hidden"
       >
         <div className="container-custom">
+          <div className="mb-8 mt-8 flex justify-center">
+              <Image 
+                src="/logo.png" 
+                alt="Kai Then Zen Logo" 
+                className="h-56 sm:h-40 md:h-56 lg:h-72 w-auto"
+                width={800}
+                height={800}
+                priority
+              />
+          </div>
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
             <h1 className="heading-lg mb-6">Service Offerings</h1>
             <p className="body-text text-primary/70">
