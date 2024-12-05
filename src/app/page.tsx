@@ -249,9 +249,9 @@ export default function Home() {
         <div className="container-custom">
           <motion.div 
             variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-12 items-center"
+            className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl mx-auto"
           >
-            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
               <Image
                 src="/6.jpg"
                 alt="The Heart of Our Brand"
@@ -281,7 +281,7 @@ export default function Home() {
         <div className="container-custom">
           <motion.div 
             variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-12 items-center"
+            className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl mx-auto"
           >
             
             <motion.div variants={cardReveal}>
@@ -296,7 +296,7 @@ export default function Home() {
                 with a talented team to execute omnichannel campaigns that deeply resonate with the audience.
               </p>
             </motion.div>
-            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
               <Image
                 src="/1.jpg"
                 alt="Crafting Studio"
@@ -434,7 +434,7 @@ export default function Home() {
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="order-1 md:order-2">
-              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
                   src="/5.jpg"
                   alt="Pallabi Chatterjee"
@@ -464,7 +464,7 @@ export default function Home() {
           >
             {/* Left Column - Image and Contact Info */}
             <motion.div variants={cardReveal} className="relative">
-              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
                   src="/4.jpg"
                   alt="Pallabi Chatterjee - Brand Strategist"
