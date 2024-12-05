@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Navbar from '@/components/Navbar';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -143,6 +144,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <Navbar />
+
       {/* Hero Section */}
       <motion.section 
         initial="hidden"
@@ -155,7 +158,7 @@ export default function Home() {
 
         <div className="container-custom relative z-10 h-full flex flex-col justify-center">
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-            <div className="mb-8">
+            <div className="mb-8 mt-8">
               <Image 
                 src="/logo.png" 
                 alt="Kai Then Zen Logo" 
@@ -356,14 +359,13 @@ export default function Home() {
 
             <div className="flex justify-center mt-8">
               <motion.a
-                href="/services"
+                href="/offerings"
                 variants={fadeIn}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary flex items-center gap-2"
               >
-                View detailed services
-                <span className="inline-block">→</span>
+                View detailed services →
               </motion.a>
             </div>
 
@@ -437,7 +439,7 @@ export default function Home() {
             <motion.div variants={cardReveal} className="order-1 md:order-2">
               <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
-                  src="/5.jpg"
+                  src="/1.jpg"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"
@@ -510,7 +512,7 @@ export default function Home() {
                 </motion.a>
                 
                 <motion.a
-                  href="#services"
+                  href="/offerings"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="w-full px-8 py-4 bg-transparent border-2 border-background/20 text-background rounded-lg hover:border-background/40 transition-colors text-center font-medium"

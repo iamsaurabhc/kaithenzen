@@ -1,5 +1,6 @@
 'use client';
 
+import Navbar from '@/components/Navbar';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
@@ -66,8 +67,8 @@ const services: Service[] = [
   },
   {
     title: "Team Vision Integration",
-    price: "Starting at $3,000 for half-day",
-    duration: "Half-day or Full-day workshops",
+    price: "$3,000 per half-day",
+    duration: "Half-day or Full-day",
     description: "Exclusive, hands-on workshops designed to bring your team into alignment with your brand's mission, vision, and values. Foster a cohesive and empowering team culture that drives your brand forward with purpose and unity.",
     exclusive: true
   }
@@ -76,6 +77,7 @@ const services: Service[] = [
 export default function Services() {
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
       {/* Hero Section */}
       <motion.section 
         initial="hidden"
@@ -106,33 +108,59 @@ export default function Services() {
               <motion.div
                 key={service.title}
                 variants={serviceCard}
-                className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-primary/5"
+                className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col"
               >
-                {service.exclusive && (
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-primary/5 rounded-full">
-                    <span className="text-xs font-medium text-primary/70">Exclusive</span>
+                {/* Header Section with Exclusive Tag */}
+                <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
+                  {service.exclusive && (
+                    <div className="absolute top-0 right-0">
+                      <div className="px-2.5 py-1 bg-gradient-to-r from-primary/[0.03] to-primary/[0.08] rounded-full border border-primary/[0.05] shadow-sm">
+                        <span className="text-[10px] sm:text-xs font-medium text-primary/70 whitespace-nowrap">Exclusive</span>
+                      </div>
+                    </div>
+                  )}
+                  <h3 className="text-2xl font-medium text-primary mb-2">{service.title}</h3>
+                  <div className="w-12 h-0.5 bg-primary/10 rounded-full" />
+                </div>
+
+                {/* Price and Duration Section */}
+                <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/[0.02] rounded-lg border border-primary/[0.03]">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                    <span className="text-primary/60 text-sm">Investment</span>
+                    <span className="font-medium text-primary text-sm sm:text-base break-words">{service.price}</span>
                   </div>
-                )}
-                <h3 className="text-xl font-medium mb-4">{service.title}</h3>
-                <div className="flex flex-col gap-2 mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="text-primary/50">Price:</span>
-                    <span className="font-medium">{service.price}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-primary/50">Duration:</span>
-                    <span className="font-medium">{service.duration}</span>
+                  <div className="w-full h-px bg-primary/[0.05]" />
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                    <span className="text-primary/60 text-sm">Timeline</span>
+                    <span className="font-medium text-primary text-sm sm:text-base break-words">{service.duration}</span>
                   </div>
                 </div>
-                <p className="text-primary/70 text-sm leading-relaxed mb-6">
+
+                {/* Description Section */}
+                <p className="text-primary/70 text-sm leading-relaxed mb-8 flex-grow">
                   {service.description}
                 </p>
+
+                {/* Action Button */}
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full px-6 py-3 bg-primary/5 text-primary rounded-lg hover:bg-primary/10 transition-colors text-sm font-medium"
+                  className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/[0.05] to-primary/[0.08] text-primary rounded-lg hover:from-primary/[0.08] hover:to-primary/[0.12] transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
                 >
                   Learn More
+                  <svg 
+                    className="w-4 h-4 transition-transform group-hover:translate-x-1" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round" 
+                      strokeWidth={2} 
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
                 </motion.button>
               </motion.div>
             ))}
