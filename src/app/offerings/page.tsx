@@ -90,7 +90,7 @@ export default function Services() {
               <Image 
                 src="/logo.png" 
                 alt="Kai Then Zen Logo" 
-                className="h-56 sm:h-40 md:h-56 lg:h-72 w-auto"
+                className="h-48 sm:h-24 md:h-36 lg:h-48 w-auto"
                 width={800}
                 height={800}
                 priority
@@ -188,9 +188,9 @@ export default function Services() {
       >
         <div className="container-custom">
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
-            <h2 className="heading-lg mb-6">Ready to Transform Your Brand?</h2>
+            <h2 className="heading-lg mb-6">Looking to elevate your brand?</h2>
             <p className="body-text text-background/80 mb-8">
-              Schedule a consultation to discuss how we can help you achieve your brand goals.
+              Reach out to explore how we can work together to shape your brand&apos;s future with tailored strategies and impactful growth.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
