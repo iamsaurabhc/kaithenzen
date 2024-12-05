@@ -253,7 +253,7 @@ export default function Home() {
           >
             <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
               <Image
-                src="/6.jpg"
+                src="/4.jpg"
                 alt="The Heart of Our Brand"
                 fill
                 className="object-cover"
@@ -360,9 +360,10 @@ export default function Home() {
                 variants={fadeIn}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary"
+                className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary flex items-center gap-2"
               >
-                View detailed service offerings
+                View detailed services
+                <span className="inline-block">→</span>
               </motion.a>
             </div>
 
@@ -464,9 +465,9 @@ export default function Home() {
           >
             {/* Left Column - Image and Contact Info */}
             <motion.div variants={cardReveal} className="relative">
-              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
+              <div className="relative aspect-[3/4] w-full max-w-lg mx-auto rounded-2xl overflow-hidden">
                 <Image
-                  src="/4.jpg"
+                  src="/2.jpg"
                   alt="Pallabi Chatterjee - Brand Strategist"
                   fill
                   className="object-cover"
@@ -474,13 +475,13 @@ export default function Home() {
               </div>
               <motion.div 
                 variants={fadeIn}
-                className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 to-primary/0 p-8 rounded-b-2xl"
+                className="absolute bottom-0 left-10 right-0 bg-gradient-to-t from-primary/90 to-primary/0 p-8 rounded-b-2xl"
               >
-                <h3 className="text-xl font-medium mb-2">Pallabi Chatterjee</h3>
-                <p className="text-background/80 mb-4">Brand Strategy Director</p>
+                <h3 className="text-xl font-medium mb-2 text-black">Pallabi Chatterjee</h3>
+                <p className="text-black/80 mb-4">Brand Strategy Director</p>
                 <a 
                   href="mailto:hello@kaithenzen.com" 
-                  className="text-background/90 hover:text-background transition-colors inline-flex items-center gap-2"
+                  className="text-black/90 hover:text-black transition-colors inline-flex items-center gap-2"
                 >
                   <span>hello@kaithenzen.com</span>
                 </a>

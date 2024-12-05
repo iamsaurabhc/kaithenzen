@@ -164,15 +164,17 @@ export default function Services() {
               >
                 Schedule a Consultation
               </motion.a>
-              <Link href="/" passHref>
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 bg-transparent border-2 border-background/20 text-background rounded-lg hover:border-background/40 transition-colors text-center font-medium"
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Link 
+                  href="/" 
+                  className="inline-block px-8 py-4 bg-transparent border-2 border-background/20 text-background rounded-lg hover:border-background/40 transition-colors text-center font-medium"
                 >
                   Back to Home
-                </motion.a>
-              </Link>
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         </div>
