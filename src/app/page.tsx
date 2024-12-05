@@ -96,9 +96,28 @@ const cardReveal = {
   }
 };
 
+const tabSlide = {
+  hidden: { x: -20, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.3, ease: 'easeOut' }
+  }
+};
+
+const serviceCard = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.4, ease: 'easeOut' }
+  }
+};
+
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [selectedTab, setSelectedTab] = useState(0);
 
   // Create a preload image function
   const preloadImage = () => {
@@ -124,6 +143,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      {/* Hero Section */}
       <motion.section 
         initial="hidden"
         animate={isImageLoaded ? "visible" : "hidden"}
@@ -228,15 +248,25 @@ export default function Home() {
       >
         <div className="container-custom">
           <motion.div 
-            variants={sectionFadeIn}
-            className="max-w-3xl mx-auto text-center"
+            variants={staggerContainer}
+            className="grid md:grid-cols-2 gap-12 items-center"
           >
-            <h2 className="heading-lg mb-8">The Heart of Our Brand</h2>
-            <p className="body-text text-primary/70">
-              We&apos;re passionate about helping entrepreneurs and brands bring their authentic vision to life. 
-              By crafting meaningful connections through growth strategies and brand coaching, we guide you 
-              toward purpose-driven success—whether you&apos;re refining your brand or scaling for long-term impact.
-            </p>
+            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+              <Image
+                src="/6.jpg"
+                alt="The Heart of Our Brand"
+                fill
+                className="object-cover"
+              />
+            </motion.div>
+            <motion.div variants={cardReveal}>
+              <h2 className="heading-lg mb-8">The Heart of Our Brand</h2>
+              <p className="body-text text-primary/70">
+                We&apos;re passionate about helping entrepreneurs and brands bring their authentic vision to life. 
+                By crafting meaningful connections through growth strategies and brand coaching, we guide you 
+                toward purpose-driven success—whether you&apos;re refining your brand or scaling for long-term impact.
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </motion.section>
@@ -253,14 +283,7 @@ export default function Home() {
             variants={staggerContainer}
             className="grid md:grid-cols-2 gap-12 items-center"
           >
-            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
-              <Image
-                src="/logo.png"
-                alt="Crafting Studio"
-                fill
-                className="object-cover"
-              />
-            </motion.div>
+            
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">Crafting Studio</h2>
               <p className="body-text text-primary/70 mb-6">
@@ -273,6 +296,112 @@ export default function Home() {
                 with a talented team to execute omnichannel campaigns that deeply resonate with the audience.
               </p>
             </motion.div>
+            <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
+              <Image
+                src="/1.jpg"
+                alt="Crafting Studio"
+                fill
+                className="object-cover"
+              />
+            </motion.div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Offerings & Services Section */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="py-24 bg-background"
+      >
+        
+        <div className="container-custom">
+          <motion.div
+            variants={sectionFadeIn}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <h2 className="heading-lg mb-8">Our Services</h2>
+            <p className="body-text text-primary/70">
+              Comprehensive brand development solutions tailored to elevate your business. 
+              Select a service to learn more about how we can help transform your brand.
+            </p>
+          </motion.div>
+
+          <motion.div variants={staggerContainer}>
+            {/* Tabs */}
+            <div className="flex flex-wrap justify-center gap-4 mb-12">
+              {[
+                'Rapid Clarity Intensive',
+                'Sustainable Growth Blueprint',
+                'Essence Discovery Experience',
+                'Founder’s Vision Coaching',
+                'Team Vision Integration'
+              ].map((tab, index) => (
+                <motion.button
+                  key={tab}
+                  variants={tabSlide}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`px-6 py-3 rounded-lg text-sm sm:text-base font-medium transition-colors
+                    ${selectedTab === index 
+                      ? 'bg-primary text-background' 
+                      : 'bg-primary/5 text-primary hover:bg-primary/10'}`}
+                  onClick={() => setSelectedTab(index)}
+                >
+                  {tab}
+                </motion.button>
+              ))}
+            </div>
+
+            <div className="flex justify-center mt-8">
+              <motion.a
+                href="/services"
+                variants={fadeIn}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary"
+              >
+                View detailed service offerings
+              </motion.a>
+            </div>
+
+            {/* Service Cards */}
+            {/* <motion.div
+              variants={serviceCard}
+              initial="hidden"
+              animate="visible"
+              key={selectedTab}
+              className="max-w-4xl mx-auto bg-background border border-primary/10 rounded-2xl p-8 sm:p-12"
+            >
+              {selectedTab === 0 && (
+                <div className="space-y-6">
+                  <h3 className="text-2xl font-medium mb-4">Brand Strategy Development</h3>
+                  <p className="text-primary/70">
+                    Comprehensive brand strategy development that aligns with your business goals and resonates with your target audience. We create a roadmap for your brand&apos;s success through:
+                  </p>
+                  <ul className="space-y-3 text-primary/70">
+                    <li className="flex items-start gap-3">
+                      <span className="text-primary">•</span>
+                      Brand positioning and value proposition development
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-primary">•</span>
+                      Target audience analysis and persona creation
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-primary">•</span>
+                      Competitive landscape analysis
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="text-primary">•</span>
+                      Brand voice and messaging framework
+                    </li>
+                  </ul>
+                </div>
+              )}
+              
+            </motion.div> */}
           </motion.div>
         </div>
       </motion.section>
@@ -307,7 +436,7 @@ export default function Home() {
             <motion.div variants={cardReveal} className="order-1 md:order-2">
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
                 <Image
-                  src="/logo.png"
+                  src="/5.jpg"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"
@@ -337,7 +466,7 @@ export default function Home() {
             <motion.div variants={cardReveal} className="relative">
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden">
                 <Image
-                  src="/logo.png"
+                  src="/4.jpg"
                   alt="Pallabi Chatterjee - Brand Strategist"
                   fill
                   className="object-cover"
