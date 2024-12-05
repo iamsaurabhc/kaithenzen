@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -365,7 +366,7 @@ export default function Home() {
                 whileTap={{ scale: 0.98 }}
                 className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary flex items-center gap-2"
               >
-                View detailed services →
+                Offerings →
               </motion.a>
             </div>
 
@@ -409,46 +410,7 @@ export default function Home() {
         </div>
       </motion.section>
 
-      {/* About Section */}
-      <motion.section 
-        id="about"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="py-24 bg-background"
-      >
-        <div className="container-custom">
-          <motion.div 
-            variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-12 items-center"
-          >
-            <motion.div variants={cardReveal} className="order-2 md:order-1">
-              <h2 className="heading-lg mb-8">About</h2>
-              <p className="body-text text-primary/70 mb-6">
-                I believe every brand has a unique story waiting to be told. With over a decade of experience, 
-                I specialize in transforming visionary ideas into strategic, powerful brand identities. 
-                My approach is rooted in strategic planning, storytelling, and deep insights into what truly 
-                matters to your audience.
-              </p>
-              <p className="body-text text-primary/70">
-                My day is a dynamic blend of research, client consultations, and refining the brand story. 
-                Depending on the project, I deep dive into market research, focus on design, facilitate workshops, 
-                collaborate with visuals team, or guide clients in understanding the strategic value of a well-defined brand.
-              </p>
-            </motion.div>
-            <motion.div variants={cardReveal} className="order-1 md:order-2">
-              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
-                <Image
-                  src="/1.jpg"
-                  alt="Pallabi Chatterjee"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </motion.section>
+      
 
       {/* Contact & CTA Section */}
       <motion.section 
@@ -467,7 +429,7 @@ export default function Home() {
           >
             {/* Left Column - Image and Contact Info */}
             <motion.div variants={cardReveal} className="relative">
-              <div className="relative aspect-[3/4] w-full max-w-lg mx-auto rounded-2xl overflow-hidden">
+              <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
                   src="/2.jpg"
                   alt="Pallabi Chatterjee - Brand Strategist"
@@ -475,19 +437,7 @@ export default function Home() {
                   className="object-cover"
                 />
               </div>
-              <motion.div 
-                variants={fadeIn}
-                className="absolute bottom-0 left-10 right-0 bg-gradient-to-t from-primary/90 to-primary/0 p-8 rounded-b-2xl"
-              >
-                <h3 className="text-xl font-medium mb-2 text-black">Pallabi Chatterjee</h3>
-                <p className="text-black/80 mb-4">Brand Strategy Director</p>
-                <a 
-                  href="mailto:hello@kaithenzen.com" 
-                  className="text-black/90 hover:text-black transition-colors inline-flex items-center gap-2"
-                >
-                  <span>hello@kaithenzen.com</span>
-                </a>
-              </motion.div>
+              
             </motion.div>
 
             {/* Right Column - CTA Content */}
@@ -520,17 +470,14 @@ export default function Home() {
                   Explore Services
                 </motion.a>
               </div>
-
-              <motion.p 
-                variants={fadeIn}
-                className="mt-8 text-center text-background/60 text-sm"
-              >
-                Usually responds within 24-48 hours
-              </motion.p>
             </motion.div>
           </motion.div>
         </div>
       </motion.section>
+
+      {/* Footer */}
+      <Footer />
     </div>
+
   );
 }

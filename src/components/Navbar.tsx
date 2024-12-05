@@ -30,7 +30,7 @@ const Navbar = () => {
   );
 
   const menuItems = [
-    { label: 'About', href: '#about' },
+    { label: 'About', href: '/about' },
     { label: 'Offerings', href: '/offerings' },
     { label: 'Contact', href: '#contact' }
   ];
