@@ -106,14 +106,14 @@ const tabSlide = {
   }
 };
 
-const serviceCard = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.4, ease: 'easeOut' }
-  }
-};
+// const serviceCard = {
+//   hidden: { opacity: 0, scale: 0.95 },
+//   visible: {
+//     opacity: 1,
+//     scale: 1,
+//     transition: { duration: 0.4, ease: 'easeOut' }
+//   }
+// };
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
