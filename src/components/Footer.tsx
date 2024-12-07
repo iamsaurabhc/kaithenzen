@@ -23,10 +23,10 @@ const Footer = () => {
             <div>
               <h3 className="font-medium text-lg mb-4">Quick Links</h3>
               <ul className="space-y-3">
-                {['About', 'Services', 'Contact'].map((item) => (
+                {['About', 'Offerings', 'Contact'].map((item) => (
                   <li key={item}>
                     <a 
-                      href={`#${item.toLowerCase()}`}
+                      href={`/${item.toLowerCase()}`}
                       className="text-primary/70 hover:text-primary transition-colors text-sm"
                     >
                       {item}

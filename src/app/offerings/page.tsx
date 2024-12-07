@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import CTA from '@/components/CTA';
 import Link from 'next/link';
+import Footer from '@/components/Footer';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -192,6 +193,7 @@ export default function Services() {
 
       {/* CTA Section */}
       <CTA />
+      <Footer />
     </div>
   );
 }

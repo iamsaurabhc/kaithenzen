@@ -56,11 +56,11 @@ export default function About() {
 
         <div className="container-custom relative z-10">
           <motion.div variants={fadeIn} className="max-w-4xl mx-auto">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-8">
+            <div className="flex flex-row items-center justify-center gap-4 md:gap-12 mb-8">
               {/* Logo Image */}
               <motion.div 
                 variants={cardReveal} 
-                className="relative w-40 h-40 md:w-56 md:h-56"
+                className="relative w-28 h-28 md:w-56 md:h-56"
               >
                 <Image
                   src="/logo.png"
@@ -72,14 +72,14 @@ export default function About() {
               </motion.div>
 
               {/* Cross Symbol */}
-              <div className="text-primary/30 text-4xl md:text-6xl font-light">
+              <div className="text-primary/30 text-2xl md:text-6xl font-light">
                 ×
               </div>
 
               {/* Pallabi's Image */}
               <motion.div 
                 variants={cardReveal} 
-                className="relative w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden"
+                className="relative w-28 h-28 md:w-56 md:h-56 rounded-full overflow-hidden"
               >
                 <Image
                   src="/pallabi.png"
