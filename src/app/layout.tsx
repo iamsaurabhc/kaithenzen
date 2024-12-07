@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: "Transform your vision with KaiThenZen, a mindful strategic branding studio inspired by balance and continuous growth. We craft authentic brand identities through strategic development and coaching.",
     images: [
       {
-        url: "/logo.png",
+        url: "https://kaithenzen.netlify.app/logo.png",
         width: 800,
         height: 800,
         alt: "KaiThenZen Logo",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KaiThenZen | Mindful Brand Consultancy",
     description: "Transform your vision with KaiThenZen, a mindful strategic branding studio inspired by balance and continuous growth.",
-    images: ["/logo.png"],
+    images: ["https://kaithenzen.netlify.app/logo.png"],
     creator: "@kaithenzen",
     site: "@kaithenzen",
   },
