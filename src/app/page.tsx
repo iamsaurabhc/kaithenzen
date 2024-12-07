@@ -1,10 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ServiceModal from '@/components/ServiceModal';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -116,6 +117,114 @@ const tabSlide = {
 //   }
 // };
 
+const services = [
+  {
+    title: "Rapid Clarity Intensive",
+    price: "Starting at $2,500",
+    duration: "3–5 Weeks",
+    description: "A fast-paced, results-driven workshop-based collaboration that helps you achieve immediate clarity on your brand's identity, messaging, and direction. Perfect for businesses seeking quick transformative solutions and actionable next steps."
+  },
+  {
+    title: "Sustainable Growth Blueprint",
+    price: "Starting at $6,000",
+    duration: "8–12 Weeks",
+    description: "A strategic, long-term blueprint that integrates your brand's purpose and growth goals, providing actionable steps for sustainable development, market positioning, and customer engagement."
+  },
+  {
+    title: "Essence Discovery Experience",
+    price: "Starting at $8,000",
+    duration: "10–16 Weeks",
+    description: "Dive deep into the heart of your brand with a comprehensive discovery process. Uncover your brand's core values, mission, and unique voice to create a compelling and authentic brand identity."
+  },
+  {
+    title: "Founder's Vision Coaching",
+    price: "Starting at $300/session",
+    duration: "Ongoing",
+    description: "Personalized coaching to help founders and leaders align their vision with their business growth, mindset, and leadership style with a holistic touchpoints framework. Tailored sessions designed to empower you to lead your brand with clarity and purpose."
+  },
+  {
+    title: "Team Vision Integration",
+    price: "$3,000 per half-day",
+    duration: "Half-day or Full-day",
+    description: "Exclusive, hands-on workshops designed to bring your team into alignment with your brand's mission, vision, and values. Foster a cohesive and empowering team culture that drives your brand forward with purpose and unity.",
+    exclusive: true
+  }
+];
+
+const TabView = ({ items, selectedIndex, onSelect }: {
+  items: string[];
+  selectedIndex: number;
+  onSelect: (index: number) => void;
+}) => {
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Handle scroll buttons
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = direction === 'left' ? -200 : 200;
+      scrollContainerRef.current.scrollLeft += scrollAmount;
+      setScrollPosition(scrollContainerRef.current.scrollLeft);
+    }
+  };
+
+  return (
+    <div className="relative w-full max-w-full">
+      {/* Scroll buttons - only show on mobile when content overflows */}
+      <div className="absolute left-0 top-1/2 -translate-y-1/2 z-10 md:hidden">
+        <button
+          onClick={() => scroll('left')}
+          className={`p-2 rounded-full bg-background shadow-md ${
+            scrollPosition === 0 ? 'opacity-0' : 'opacity-100'
+          }`}
+          disabled={scrollPosition === 0}
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Scrollable container */}
+      <div 
+        ref={scrollContainerRef}
+        className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-2 px-4 md:px-0 md:justify-center"
+      >
+        {items.map((item, index) => (
+          <motion.button
+            key={item}
+            variants={tabSlide}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className={`
+              snap-start shrink-0 px-6 py-3 rounded-lg text-sm sm:text-base 
+              font-medium transition-colors whitespace-nowrap
+              ${selectedIndex === index 
+                ? 'bg-primary text-background' 
+                : 'bg-primary/5 text-primary hover:bg-primary/10'}
+            `}
+            onClick={() => onSelect(index)}
+          >
+            {item}
+          </motion.button>
+        ))}
+      </div>
+
+      {/* Right scroll button */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 z-10 md:hidden">
+        <button
+          onClick={() => scroll('right')}
+          className="p-2 rounded-full bg-background shadow-md"
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+};
+
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
@@ -181,7 +290,7 @@ export default function Home() {
               variants={textWriting}
               className="text-xl leading-relaxed mb-12 text-primary/70"
             >
-              {("Welcome to Kai then Zen—a brand rooted in the principles of balance and continuous improvement. Inspired by the Japanese concept of Kaizen, where 'kai' (改) signifies 'change' and 'zen' (善) represents 'good' or 'better.'")
+              {("Welcome to Kai then Zen— a mindful, strategic branding studio inspired by balance and continuous growth.")
                 .split(' ')
                 .map((word, index) => (
                   <motion.span
@@ -199,21 +308,21 @@ export default function Home() {
               className="flex flex-row gap-3 sm:gap-6 items-center justify-center w-full"
             >
               <a 
-                href="#contact" 
+                href="#ktz-studio" 
                 className="flex-1 max-w-[160px] px-4 sm:px-8 py-3 sm:py-4 bg-primary text-background rounded-lg hover:bg-primary/90 transition-colors text-center text-sm sm:text-base font-medium"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  document.getElementById('ktz-studio')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
                 Get Started
               </a>
               <a 
-                href="#about" 
+                href="#contact" 
                 className="flex-1 max-w-[160px] px-4 sm:px-8 py-3 sm:py-4 bg-background border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors text-center text-sm sm:text-base font-medium"
                 onClick={(e) => {
                   e.preventDefault();
-                  const element = document.getElementById('heart-section');
+                  const element = document.getElementById('contact');
                   const headerOffset = 100; // Adjust this value as needed
                   if (element) {
                     const elementPosition = element.getBoundingClientRect().top;
@@ -265,18 +374,71 @@ export default function Home() {
             </motion.div>
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">The Heart of Our Brand</h2>
+              <p className="body-text text-primary/70 mb-6">
+                Rooted in the Japanese concept of Kaizen, where &apos;kai&apos; (改) means &apos;change&apos; and &apos;zen&apos; (善) signifies &apos;simplicity&apos; and &apos;clarity&apos;, we believe that the core value (&apos;kai&apos;) of your brand sets you on the path to &apos;zen&apos;, ensuring that your brand&apos;s growth authentically aligns with your vision.
+              </p>
               <p className="body-text text-primary/70">
-                We&apos;re passionate about helping entrepreneurs and brands bring their authentic vision to life. 
-                By crafting meaningful connections through growth strategies and brand coaching, we guide you 
-                toward purpose-driven success—whether you&apos;re refining your brand or scaling for long-term impact.
+                We believe that the true power of a brand lies in its alignment with an authentic vision and intentional growth strategies. 
+                By fostering meaningful connections through personalized brand coaching and mindful guidance, we help entrepreneurs and brands 
+                refine their identity or scale for lasting, purpose-driven success.
               </p>
             </motion.div>
           </motion.div>
         </div>
       </motion.section>
 
-      {/* Crafting Studio Section */}
+      {/* Offerings & Services Section */}
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="py-24 bg-background"
+      >
+        
+        <div className="container-custom">
+          <motion.div
+            variants={sectionFadeIn}
+            className="max-w-3xl mx-auto text-center mb-16"
+          >
+            <h2 className="heading-lg mb-8">Our Offerings</h2>
+            <p className="body-text text-primary/70">
+              Comprehensive brand development solutions tailored to elevate your business. 
+              Select an offering to learn more about how we can help transform your brand.
+            </p>
+          </motion.div>
+
+          <motion.div variants={staggerContainer}>
+            {/* Tabs */}
+            <TabView 
+              items={services.map(service => service.title)}
+              selectedIndex={selectedTab}
+              onSelect={setSelectedTab}
+            />
+
+            {/* Service Modal */}
+            <ServiceModal 
+              service={services[selectedTab]} 
+              isVisible={selectedTab !== null} 
+            />
+
+            <div className="flex justify-center mt-8">
+              <motion.a
+                href="/offerings"
+                variants={fadeIn}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary flex items-center gap-2"
+              >
+                View All Offerings →
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* KTZ Studio Section */}
       <motion.section 
+        id="ktz-studio"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
@@ -289,7 +451,7 @@ export default function Home() {
           >
             
             <motion.div variants={cardReveal}>
-              <h2 className="heading-lg mb-8">Crafting Studio</h2>
+              <h2 className="heading-lg mb-8">KTZ Studio</h2>
               <p className="body-text text-primary/70 mb-6">
                 We create customized strategic brand identities that reflect each client&apos;s core values, 
                 goals, and audience. The process begins by defining the brand&apos;s purpose, differentiators, 
@@ -311,106 +473,6 @@ export default function Home() {
           </motion.div>
         </div>
       </motion.section>
-
-      {/* Offerings & Services Section */}
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="py-24 bg-background"
-      >
-        
-        <div className="container-custom">
-          <motion.div
-            variants={sectionFadeIn}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <h2 className="heading-lg mb-8">Our Services</h2>
-            <p className="body-text text-primary/70">
-              Comprehensive brand development solutions tailored to elevate your business. 
-              Select a service to learn more about how we can help transform your brand.
-            </p>
-          </motion.div>
-
-          <motion.div variants={staggerContainer}>
-            {/* Tabs */}
-            <div className="flex flex-wrap justify-center gap-4 mb-12">
-              {[
-                'Rapid Clarity Intensive',
-                'Sustainable Growth Blueprint',
-                'Essence Discovery Experience',
-                'Founder’s Vision Coaching',
-                'Team Vision Integration'
-              ].map((tab, index) => (
-                <motion.button
-                  key={tab}
-                  variants={tabSlide}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`px-6 py-3 rounded-lg text-sm sm:text-base font-medium transition-colors
-                    ${selectedTab === index 
-                      ? 'bg-primary text-background' 
-                      : 'bg-primary/5 text-primary hover:bg-primary/10'}`}
-                  onClick={() => setSelectedTab(index)}
-                >
-                  {tab}
-                </motion.button>
-              ))}
-            </div>
-
-            <div className="flex justify-center mt-8">
-              <motion.a
-                href="/offerings"
-                variants={fadeIn}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="text-primary/70 hover:text-primary transition-colors text-base sm:text-lg font-medium underline underline-offset-4 decoration-primary/30 hover:decoration-primary flex items-center gap-2"
-              >
-                Offerings →
-              </motion.a>
-            </div>
-
-            {/* Service Cards */}
-            {/* <motion.div
-              variants={serviceCard}
-              initial="hidden"
-              animate="visible"
-              key={selectedTab}
-              className="max-w-4xl mx-auto bg-background border border-primary/10 rounded-2xl p-8 sm:p-12"
-            >
-              {selectedTab === 0 && (
-                <div className="space-y-6">
-                  <h3 className="text-2xl font-medium mb-4">Brand Strategy Development</h3>
-                  <p className="text-primary/70">
-                    Comprehensive brand strategy development that aligns with your business goals and resonates with your target audience. We create a roadmap for your brand&apos;s success through:
-                  </p>
-                  <ul className="space-y-3 text-primary/70">
-                    <li className="flex items-start gap-3">
-                      <span className="text-primary">•</span>
-                      Brand positioning and value proposition development
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-primary">•</span>
-                      Target audience analysis and persona creation
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-primary">•</span>
-                      Competitive landscape analysis
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-primary">•</span>
-                      Brand voice and messaging framework
-                    </li>
-                  </ul>
-                </div>
-              )}
-              
-            </motion.div> */}
-          </motion.div>
-        </div>
-      </motion.section>
-
-      
 
       {/* Contact & CTA Section */}
       <motion.section 

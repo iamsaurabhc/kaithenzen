@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import CTA from '@/components/CTA';
+import Link from 'next/link';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -83,10 +84,19 @@ export default function Services() {
       <motion.section 
         initial="hidden"
         animate="visible"
-        className="pt-24 pb-16 relative overflow-hidden"
+        className="pt-24 pb-16 relative overflow-hidden bg-background"
       >
-        <div className="container-custom">
+        {/* Background with animation */}
+        <div 
+          className="absolute inset-0 bg-[url('/new-bg.jpeg')] bg-cover bg-center bg-no-repeat opacity-10"
+          style={{
+            animation: 'zoomInOut 20s cubic-bezier(0.4, 0, 0.2, 1) infinite'
+          }}
+        />
+
+        <div className="container-custom relative z-10">
           <div className="mb-8 mt-8 flex justify-center">
+            <Link href="/">
               <Image 
                 src="/logo.png" 
                 alt="Kai Then Zen Logo" 
@@ -95,9 +105,10 @@ export default function Services() {
                 height={800}
                 priority
               />
+            </Link>
           </div>
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
-            <h1 className="heading-lg mb-6">Service Offerings</h1>
+            <h1 className="heading-lg mb-6">Customized Offerings</h1>
             <p className="body-text text-primary/70">
               Transform your brand with our comprehensive suite of strategic services. 
               Each offering is crafted to meet your unique needs and goals.
@@ -114,12 +125,12 @@ export default function Services() {
         className="py-16 bg-background"
       >
         <div className="container-custom">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-wrap gap-8 justify-center">
             {services.map((service) => (
               <motion.div
                 key={service.title}
                 variants={serviceCard}
-                className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col"
+                className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[360px]"
               >
                 {/* Header Section with Exclusive Tag */}
                 <div className="mb-6 relative pr-[72px] sm:pr-[84px]">

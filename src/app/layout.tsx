@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL('https://kaithenzen.com'),
   title: "KaiThenZen | Mindful Brand Consultancy",
-  description: "Transform your vision with KaiThenZen, a mindful strategic branding studio inspired by balance and continuous growth. We craft authentic brand identities through strategic development and coaching.",
+  description: "Welcome to Kai then Zen— a mindful, strategic branding studio inspired by balance and continuous growth. We create authentic brand identities through strategic development and coaching.",
   keywords: ["brand consultancy", "strategic branding", "brand development", "brand coaching", "mindful branding", "kaizen", "brand strategy"],
   authors: [{ name: "KaiThenZen Studio" }],
   creator: "KaiThenZen Studio",
