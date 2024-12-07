@@ -46,7 +46,15 @@ export default function About() {
         animate="visible"
         className="pt-32 pb-16 relative overflow-hidden"
       >
-        <div className="container-custom">
+        {/* Add background with animation */}
+        <div 
+          className="absolute inset-0 bg-[url('/new.png')] bg-cover bg-center bg-no-repeat opacity-10"
+          style={{
+            animation: 'zoomInOut 20s cubic-bezier(0.4, 0, 0.2, 1) infinite'
+          }}
+        />
+
+        <div className="container-custom relative z-10">
           <motion.div variants={fadeIn} className="max-w-4xl mx-auto">
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-8">
               {/* Logo Image */}
@@ -74,7 +82,7 @@ export default function About() {
                 className="relative w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden"
               >
                 <Image
-                  src="/1.jpg"
+                  src="/pallabi.png"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"
@@ -106,7 +114,7 @@ export default function About() {
           >
             <motion.div variants={cardReveal} className="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden">
               <Image
-                src="/1.jpg"
+                src="/new.png"
                 alt="Pallabi Chatterjee"
                 fill
                 className="object-cover"
@@ -164,7 +172,7 @@ export default function About() {
             <motion.div variants={cardReveal} className="order-1 md:order-2">
               <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
-                  src="/1.jpg"
+                  src="/pallabi.png"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"
@@ -187,7 +195,7 @@ export default function About() {
                         <span>hello@kaithenzen.com</span>
                       </a>
                       <a 
-                        href="https://linkedin.com/in/your-profile" 
+                        href="https://www.linkedin.com/in/pallabichatterjee1" 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         className="text-white/90 hover:text-white transition-colors inline-flex items-center gap-2"

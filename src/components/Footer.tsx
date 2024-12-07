@@ -53,7 +53,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a 
-                    href="https://linkedin.com/in/your-profile"
+                    href="https://www.linkedin.com/company/kaithenzen/about/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary/70 hover:text-primary transition-colors text-sm inline-flex items-center gap-2"

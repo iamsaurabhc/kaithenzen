@@ -198,10 +198,10 @@ const TabView = ({ items, selectedIndex, onSelect }: {
             whileTap={{ scale: 0.95 }}
             className={`
               snap-start shrink-0 px-6 py-3 rounded-lg text-sm sm:text-base 
-              font-medium transition-colors whitespace-nowrap
+              font-medium transition-colors whitespace-nowrap border
               ${selectedIndex === index 
-                ? 'bg-primary text-background' 
-                : 'bg-primary/5 text-primary hover:bg-primary/10'}
+                ? 'bg-primary text-background border-transparent' 
+                : 'bg-primary/5 text-primary hover:bg-primary/10 border-primary/10'}
             `}
             onClick={() => onSelect(index)}
           >
@@ -228,7 +228,7 @@ const TabView = ({ items, selectedIndex, onSelect }: {
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
-  const [selectedTab, setSelectedTab] = useState(0);
+  const [selectedTab, setSelectedTab] = useState<number | null>(null);
 
   // Create a preload image function
   const preloadImage = () => {
@@ -411,15 +411,17 @@ export default function Home() {
             {/* Tabs */}
             <TabView 
               items={services.map(service => service.title)}
-              selectedIndex={selectedTab}
+              selectedIndex={selectedTab ?? -1}
               onSelect={setSelectedTab}
             />
 
-            {/* Service Modal */}
-            <ServiceModal 
-              service={services[selectedTab]} 
-              isVisible={selectedTab !== null} 
-            />
+            {/* Service Modal - Only render when a tab is selected */}
+            {selectedTab !== null && (
+              <ServiceModal 
+                service={services[selectedTab]} 
+                isVisible={true}
+              />
+            )}
 
             <div className="flex justify-center mt-8">
               <motion.a
