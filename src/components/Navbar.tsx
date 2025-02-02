@@ -67,7 +67,7 @@ const Navbar = () => {
           >
             <Link href="/">
               <Image
-                src="/logo.png"
+                src="/logo_new.png"
                 alt="Kai Then Zen Logo"
                 width={120}
                 height={40}

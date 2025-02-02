@@ -40,39 +40,49 @@ interface Service {
   price: string;
   duration: string;
   description: string;
+  bestFor?: string;
+  bundle?: string;
+  note?: string;
   exclusive?: boolean;
 }
 
 const services: Service[] = [
   {
     title: "Rapid Clarity Intensive",
-    price: "Starting at $2,500",
-    duration: "3–5 Weeks",
-    description: "A fast-paced, results-driven workshop-based collaboration that helps you achieve immediate clarity on your brand's identity, messaging, and direction. Perfect for businesses seeking quick transformative solutions and actionable next steps."
+    price: "Starting at $5,000",
+    duration: "3–5 weeks",
+    description: "📌 Get crystal-clear on your brand identity, positioning, and messaging—fast.\n\n✅ Personalized brand clarity report + action plan\n✅ Focused 1:1 strategy sessions\n✅ Walk away with an actionable roadmap",
+    bestFor: "Entrepreneurs at a pivot point, launching, or rebranding"
   },
   {
     title: "Sustainable Growth Blueprint",
-    price: "Starting at $6,000",
-    duration: "8–12 Weeks",
-    description: "A strategic, long-term blueprint that integrates your brand's purpose and growth goals, providing actionable steps for sustainable development, market positioning, and customer engagement."
+    price: "Starting at $8,500",
+    duration: "8–12 weeks",
+    description: "📌 A roadmap for long-term brand success and intentional growth.\n\n✅ Develop your sustainable brand strategy\n✅ Define positioning for consistent market traction\n✅ Clear action steps for long-term brand alignment",
+    bestFor: "Scaling founders who want growth with purpose"
   },
   {
     title: "Essence Discovery Experience",
-    price: "Starting at $8,000",
-    duration: "10–16 Weeks",
-    description: "Dive deep into the heart of your brand with a comprehensive discovery process. Uncover your brand's core values, mission, and unique voice to create a compelling and authentic brand identity."
+    price: "Starting at $12,000",
+    duration: "10–16 weeks",
+    description: "📌 Uncover the soul of your brand and turn it into a powerful narrative.\n\n✅ Deep-dive brand exploration & storytelling\n✅ Define your core mission, values, and voice\n✅ Comprehensive brand identity framework",
+    bestFor: "Visionary founders building a movement, not just a brand"
   },
   {
-    title: "Founder's Vision Coaching",
-    price: "Starting at $300/session",
+    title: "Founder’s Vision Coaching",
+    price: "$500 per session",
     duration: "Ongoing",
-    description: "Personalized coaching to help founders and leaders align their vision with their business growth, mindset, and leadership style with a holistic touchpoints framework. Tailored sessions designed to empower you to lead your brand with clarity and purpose."
+    description: "📌 Clarity, confidence, and leadership for purpose-driven founders.\n\n✅ Personalized 1:1 coaching for brand and leadership alignment\n✅ Overcome mindset blocks and refine your strategic vision\n✅ Actionable insights you can implement immediately",
+    bestFor: "Founders seeking clarity and confidence to lead",
+    bundle: "5-session pack for $2,500"
   },
   {
     title: "Team Vision Integration",
-    price: "$3,000 per half-day",
-    duration: "Half-day or Full-day",
-    description: "Exclusive, hands-on workshops designed to bring your team into alignment with your brand's mission, vision, and values. Foster a cohesive and empowering team culture that drives your brand forward with purpose and unity.",
+    price: "$4,500 (Half-day)",
+    duration: "Half or Full Day",
+    description: "📌 Unite your team around a clear brand mission.\n\n✅ Half-day or full-day workshops tailored to your brand\n✅ Strengthen internal brand alignment & messaging\n✅ Build a values-driven, cohesive culture",
+    bestFor: "Small teams, creative agencies & startups",
+    note: "⚠️ Exclusive to Essence Discovery & Founder’s Coaching clients",
     exclusive: true
   }
 ];
@@ -99,7 +109,7 @@ export default function Services() {
           <div className="mb-8 mt-8 flex justify-center">
             <Link href="/">
               <Image 
-                src="/logo.png" 
+                src="/logo_new.png" 
                 alt="Kai Then Zen Logo" 
                 className="h-48 sm:h-24 md:h-36 lg:h-48 w-auto"
                 width={800}
@@ -111,9 +121,8 @@ export default function Services() {
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
             <h1 className="heading-lg mb-6">Customized Offerings</h1>
             <p className="body-text text-primary/70">
-              Transform your brand with our comprehensive suite of strategic services. 
-              Each offering is crafted to meet your unique needs and goals.
-            </p>
+    With strategic clarity and mindful guidance, we help you refine your brand’s identity—transforming it into a magnetic force that resonates, inspires, and drives meaningful growth. <strong>By aligning your vision with your audience’s needs</strong>, we ensure your brand isn’t just seen but deeply felt, creating lasting impact and authentic connections.
+</p>
           </motion.div>
         </div>
       </motion.section>
@@ -127,66 +136,90 @@ export default function Services() {
       >
         <div className="container-custom">
           <div className="flex flex-wrap gap-8 justify-center">
-            {services.map((service) => (
-              <motion.div
-                key={service.title}
-                variants={serviceCard}
-                className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[360px]"
-              >
-                {/* Header Section with Exclusive Tag */}
-                <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
-                  {service.exclusive && (
-                    <div className="absolute top-0 right-0">
-                      <div className="px-2.5 py-1 bg-gradient-to-r from-primary/[0.03] to-primary/[0.08] rounded-full border border-primary/[0.05] shadow-sm">
-                        <span className="text-[10px] sm:text-xs font-medium text-primary/70 whitespace-nowrap">Exclusive</span>
-                      </div>
-                    </div>
-                  )}
-                  <h3 className="text-2xl font-medium text-primary mb-2">{service.title}</h3>
-                  <div className="w-12 h-0.5 bg-primary/10 rounded-full" />
-                </div>
+          {services.map((service) => (
+  <motion.div
+    key={service.title}
+    variants={serviceCard}
+    className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[360px]"
+  >
+    {/* Header Section */}
+    <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
+      {service.exclusive && (
+        <div className="absolute top-0 right-0">
+          <div className="px-2.5 py-1 bg-gradient-to-r from-primary/[0.03] to-primary/[0.08] rounded-full border border-primary/[0.05] shadow-sm">
+            <span className="text-[10px] sm:text-xs font-medium text-primary/70 whitespace-nowrap">Exclusive</span>
+          </div>
+        </div>
+      )}
+      <h3 className="text-2xl font-medium text-primary mb-2">{service.title}</h3>
+      <div className="w-12 h-0.5 bg-primary/10 rounded-full" />
+    </div>
 
-                {/* Price and Duration Section */}
-                <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/[0.02] rounded-lg border border-primary/[0.03]">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                    <span className="text-primary/60 text-sm">Investment</span>
-                    <span className="font-medium text-primary text-sm sm:text-base break-words">{service.price}</span>
-                  </div>
-                  <div className="w-full h-px bg-primary/[0.05]" />
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                    <span className="text-primary/60 text-sm">Timeline</span>
-                    <span className="font-medium text-primary text-sm sm:text-base break-words">{service.duration}</span>
-                  </div>
-                </div>
+    {/* Price/Duration Section */}
+    <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/[0.02] rounded-lg border border-primary/[0.03]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+        <span className="text-primary/60 text-sm">Investment</span>
+        <span className="font-medium text-primary text-sm sm:text-base break-words">{service.price}</span>
+      </div>
+      <div className="w-full h-px bg-primary/[0.05]" />
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+        <span className="text-primary/60 text-sm">Timeline</span>
+        <span className="font-medium text-primary text-sm sm:text-base break-words">{service.duration}</span>
+      </div>
+      {service.bundle && (
+        <>
+          <div className="w-full h-px bg-primary/[0.05]" />
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+            <span className="text-primary/60 text-sm">Bundle</span>
+            <span className="font-medium text-primary text-sm sm:text-base break-words">{service.bundle}</span>
+          </div>
+        </>
+      )}
+    </div>
 
-                {/* Description Section */}
-                <p className="text-primary/70 text-sm leading-relaxed mb-8 flex-grow">
-                  {service.description}
-                </p>
+    {/* Description */}
+    <p className="text-primary/70 text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
+      {service.description}
+    </p>
 
-                {/* Action Button */}
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/[0.05] to-primary/[0.08] text-primary rounded-lg hover:from-primary/[0.08] hover:to-primary/[0.12] transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
-                >
-                  Learn More
-                  <svg 
-                    className="w-4 h-4 transition-transform group-hover:translate-x-1" 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={2} 
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </motion.button>
-              </motion.div>
-            ))}
+    {/* Best For Section */}
+    {service.bestFor && (
+      <div className="mt-4 p-3 bg-primary/5 rounded-lg border border-primary/10 text-sm mb-4">
+        <span className="text-primary/70">🚀 Best for: </span>
+        <span className="text-primary font-medium">{service.bestFor}</span>
+      </div>
+    )}
+
+    {/* Note Section */}
+    {service.note && (
+      <div className="mt-4 text-xs text-primary/60 italic">
+        {service.note}
+      </div>
+    )}
+
+    {/* Action Button */}
+    <motion.button
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/[0.05] to-primary/[0.08] text-primary rounded-lg hover:from-primary/[0.08] hover:to-primary/[0.12] transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
+    >
+      Learn More
+      <svg 
+        className="w-4 h-4 transition-transform group-hover:translate-x-1" 
+        fill="none" 
+        stroke="currentColor" 
+        viewBox="0 0 24 24"
+      >
+        <path 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+          strokeWidth={2} 
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+    </motion.button>
+  </motion.div>
+))}
           </div>
         </div>
       </motion.section>

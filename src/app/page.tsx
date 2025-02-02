@@ -270,7 +270,7 @@ export default function Home() {
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
             <div className="mb-8 mt-8">
               <Image 
-                src="/logo.png" 
+                src="/logo_new.png" 
                 alt="Kai Then Zen Logo" 
                 className="h-56 sm:h-40 md:h-56 lg:h-72 w-auto"
                 width={800}
@@ -282,7 +282,7 @@ export default function Home() {
 
             <motion.div variants={slideIn} className="mb-10" style={{ textTransform: 'uppercase', fontFamily: 'futura' }}>
               <span>
-                Mindful Brand Consultancy
+                Mindful Branding
               </span>
             </motion.div>
 
@@ -290,7 +290,7 @@ export default function Home() {
               variants={textWriting}
               className="text-xl leading-relaxed mb-12 text-primary/70"
             >
-              {("Welcome to Kai then Zen— a mindful, strategic branding studio inspired by balance and continuous growth.")
+              {("Welcome to Kai then Zen - a brand rooted in the principles of balance and continuous improvement. Inspired by the Japanese concept of Kaizen, where 'kai' (改) signifies \"change\" and 'zen' (善) represents \"good\" or \"better,\" we are dedicated to helping our clients evolve with intention.")
                 .split(' ')
                 .map((word, index) => (
                   <motion.span
@@ -373,14 +373,12 @@ export default function Home() {
               />
             </motion.div>
             <motion.div variants={cardReveal}>
-              <h2 className="heading-lg mb-8">The Heart of Our Brand</h2>
+              <h2 className="heading-lg mb-8">Mindful Branding for Authentic Growth</h2>
               <p className="body-text text-primary/70 mb-6">
-                Rooted in the Japanese concept of Kaizen, where &apos;kai&apos; (改) means &apos;change&apos; and &apos;zen&apos; (善) signifies &apos;simplicity&apos; and &apos;clarity&apos;, we believe that the core value (&apos;kai&apos;) of your brand sets you on the path to &apos;zen&apos;, ensuring that your brand&apos;s growth authentically aligns with your vision.
+              At the core of our philosophy is Kaizen, the Japanese principle of continuous improvement. Here, 'kai' (改) signifies transformation, and 'zen' (善) embodies simplicity and clarity. Your brand's unique essence ('kai') is the key to achieving clarity and purpose ('zen'), guiding your growth in alignment with your vision.
               </p>
               <p className="body-text text-primary/70">
-                We believe that the true power of a brand lies in its alignment with an authentic vision and intentional growth strategies. 
-                By fostering meaningful connections through personalized brand coaching and mindful guidance, we help entrepreneurs and brands 
-                refine their identity or scale for lasting, purpose-driven success.
+              At Kai then Zen, we believe that the essence of a powerful brand lies in its authenticity and connection. Our tailored strategies reflect your core values and resonate deeply with your audience, evoking trust and loyalty. Imagine transforming your vision into a compelling narrative that not only showcases who you are but also invites your customers to be part of your journey.
               </p>
             </motion.div>
           </motion.div>
@@ -455,13 +453,39 @@ export default function Home() {
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">KTZ Studio</h2>
               <p className="body-text text-primary/70 mb-6">
-                We create customized strategic brand identities that reflect each client&apos;s core values, 
-                goals, and audience. The process begins by defining the brand&apos;s purpose, differentiators, 
-                and values, followed by market research and audience insights to carve out a unique market position.
+              We create strategic branding frameworks that drive meaningful growth and foster authentic connections. Our approach focuses on:
               </p>
+              {/* List of services */}
+              <div className="space-y-4 mb-8">
+                <div className="flex gap-4 p-4 bg-primary/5 rounded-lg border border-primary/10">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">1</div>
+                  <div>
+                    <h3 className="font-medium text-primary mb-1">Uncovering Purpose</h3>
+                    <p className="text-primary/70 text-sm">Identifying the core purpose that fuels your brand, ensuring it engages meaningfully with your audience.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 p-4 bg-primary/5 rounded-lg border border-primary/10">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">2</div>
+                  <div>
+                    <h3 className="font-medium text-primary mb-1">Defining Differentiators</h3>
+                    <p className="text-primary/70 text-sm">Sharpening what sets your brand apart to position you as a leader in a dynamic marketplace.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 p-4 bg-primary/5 rounded-lg border border-primary/10">
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium">3</div>
+                  <div>
+                    <h3 className="font-medium text-primary mb-1">Aligning Values</h3>
+                    <p className="text-primary/70 text-sm">Embedding your unique values into every aspect of your strategy, transforming them into impactful actions.</p>
+                  </div>
+                </div>
+              </div>
+              {/* <p className="body-text text-primary/70">
+              With deep market insights and compelling narratives, we craft strategies that resonate deeply and deliver cohesive, impactful brand experiences across all channels. 
+              </p> */}
+              <br/>
               <p className="body-text text-primary/70">
-                Once the brand strategy is set, we craft compelling narratives and plans and work closely 
-                with a talented team to execute omnichannel campaigns that deeply resonate with the audience.
+{/* Rooted in mindful, purpose-driven growth, we help brands evolve sustainably and authentically to create lasting impact.  */}
+At Kai then Zen, we go beyond consultancy - we are your partners in building brands that inspire and lead with purpose.
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">

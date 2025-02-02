@@ -8,7 +8,7 @@ const Footer = () => {
             {/* Logo and Description */}
             <div className="md:col-span-2">
               <Image 
-                src="/logo.png" 
+                src="/logo_new.png" 
                 alt="Kai Then Zen Logo" 
                 width={480} 
                 height={480}

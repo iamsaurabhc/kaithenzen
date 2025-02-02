@@ -63,7 +63,7 @@ export default function About() {
                 className="relative w-28 h-28 md:w-56 md:h-56"
               >
                 <Image
-                  src="/logo.png"
+                  src="/logo_new.png"
                   alt="Kai Then Zen Logo"
                   fill
                   className="object-contain"
@@ -156,17 +156,14 @@ export default function About() {
             className="grid md:grid-cols-2 gap-12 items-center"
           >
             <motion.div variants={cardReveal} className="order-2 md:order-1">
-              <h2 className="heading-lg mb-8">About Pallabi</h2>
+              <h2 className="heading-lg mb-8">About Our Founder</h2>
               <p className="body-text text-primary/70 mb-6">
-                I believe every brand has a unique story waiting to be told. With over a decade of experience, 
-                I specialize in transforming visionary ideas into strategic, powerful brand identities. 
-                My approach is rooted in strategic planning, storytelling, and deep insights into what truly 
-                matters to your audience.
+              Pallabi is a strategic branding expert with over a decade of experience in transforming visionary ideas into powerful, growth-driven brand strategies. With a strong belief that every brand has a unique story waiting to be told, Pallabi specializes in turning these stories into actionable strategies that drive growth. At Kai then Zen, her approach combines research, storytelling, and deep audience insights to craft brand identities that resonate emotionally and strategically.
               </p>
               <p className="body-text text-primary/70">
-                My day is a dynamic blend of research, client consultations, and refining the brand story. 
-                Depending on the project, I deep dive into market research, focus on design, facilitate workshops, 
-                collaborate with visuals team, or guide clients in understanding the strategic value of a well-defined brand.
+              Each day, Pallabi leads our team to dive into market research, collaborate with clients, and refine brand stories. Whether facilitating workshops, analyzing trends, or working with creative teams, our focus stays on delivering clarity and measurable results.
+            <br/><br/>
+              We help brands navigate transformative growth, crafting authentic stories that drive impact and align with their core values to achieve lasting success.
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="order-1 md:order-2">
@@ -183,7 +180,7 @@ export default function About() {
                 >
                   <div className="space-y-4">
                     <h3 className="text-2xl font-medium text-white">Pallabi Chatterjee</h3>
-                    <p className="text-white/90">Brand Strategy Director</p>
+                    <p className="text-white/90">Founder & Strategy Director</p>
                     <div className="flex flex-col gap-3 pt-2">
                       <a 
                         href="mailto:hello@kaithenzen.com" 
