@@ -359,7 +359,7 @@ export default function Home() {
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">Mindful Branding for Authentic Growth</h2>
               <p className="body-text text-primary/70 mb-6">
-                Rooted in <strong>Kaizen</strong>—the art of continuous improvement—Kai then Zen uncovers your brand's unique essence (<strong>&apos;kai&apos;</strong>) as the key to achieving clarity and purpose (<strong>&apos;zen&apos;</strong>), guiding your growth in alignment with your vision.
+                Rooted in <strong>Kaizen</strong>—the art of continuous improvement—Kai then Zen uncovers your brand&apos;s unique essence (<strong>&apos;kai&apos;</strong>) as the key to achieving clarity and purpose (<strong>&apos;zen&apos;</strong>), guiding your growth in alignment with your vision.
               </p>
               <p className="body-text text-primary/70">
                 We craft strategies that amplify authenticity, foster deep connections, and build lasting trust—ensuring your brand reflects its core values and resonates deeply with your audience. Through mindful consultancy, we help brands navigate transformative growth, shaping authentic stories that drive impact and lasting success.
