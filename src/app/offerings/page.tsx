@@ -140,59 +140,67 @@ export default function Services() {
   <motion.div
   key={service.title}
   variants={serviceCard}
-  className="relative bg-primary/10 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-primary/20 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[400px]"
+  className="relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-background/10 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[400px]"
 >
     {/* Header Section */}
     <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
       {service.exclusive && (
         <div className="absolute top-0 right-0">
-          <div className="px-2.5 py-1 bg-gradient-to-r from-primary/10 to-primary/15 rounded-full border border-primary/20">
-            <span className="text-[10px] sm:text-xs font-medium text-primary/90 whitespace-nowrap">Exclusive</span>
+          <div className="px-2.5 py-1 bg-gradient-to-r from-background/10 to-background/20 rounded-full border border-background/20">
+            <span className="text-[10px] sm:text-xs font-medium text-background whitespace-nowrap">
+              Exclusive
+            </span>
           </div>
         </div>
       )}
-      <h3 className="text-2xl font-medium text-primary mb-2">{service.title}</h3>
-      <div className="w-12 h-0.5 bg-primary/20 rounded-full" />
+      <h3 className="text-2xl font-medium text-background mb-2">{service.title}</h3>
+      <div className="w-12 h-0.5 bg-background/20 rounded-full" />
     </div>
 
     {/* Price/Duration Section */}
-    <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/10 rounded-lg border border-primary/15">
+    <div className="flex flex-col gap-3 mb-6 p-4 bg-background/5 rounded-lg border border-background/20">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-primary/80 text-sm">Investment</span>
-        <span className="font-medium text-primary text-sm sm:text-base break-words">{service.price}</span>
+        <span className="text-background text-sm">Investment</span>
+        <span className="font-medium text-background text-sm sm:text-base break-words">
+          {service.price}
+        </span>
       </div>
-      <div className="w-full h-px bg-primary/20" />
+      <div className="w-full h-px bg-background/20" />
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-primary/80 text-sm">Timeline</span>
-        <span className="font-medium text-primary text-sm sm:text-base break-words">{service.duration}</span>
+        <span className="text-background text-sm">Timeline</span>
+        <span className="font-medium text-background text-sm sm:text-base break-words">
+          {service.duration}
+        </span>
       </div>
       {service.bundle && (
         <>
-          <div className="w-full h-px bg-primary/20" />
+          <div className="w-full h-px bg-background/20" />
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-            <span className="text-primary/80 text-sm">Bundle</span>
-            <span className="font-medium text-primary text-sm sm:text-base break-words">{service.bundle}</span>
+            <span className="text-background text-sm">Bundle</span>
+            <span className="font-medium text-background text-sm sm:text-base break-words">
+              {service.bundle}
+            </span>
           </div>
         </>
       )}
     </div>
 
     {/* Description */}
-    <p className="text-primary/90 text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
+    <p className="text-background text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
       {service.description}
     </p>
 
     {/* Best For Section */}
     {service.bestFor && (
-      <div className="mt-4 p-3 bg-primary/10 rounded-lg border border-primary/20 text-sm mb-4">
-        <span className="text-primary/80">🚀 Best for: </span>
-        <span className="text-primary font-medium">{service.bestFor}</span>
+      <div className="mt-4 p-3 bg-background/5 rounded-lg border border-background/20 text-sm mb-4">
+        <span className="text-background">🚀 Best for: </span>
+        <span className="text-background font-medium">{service.bestFor}</span>
       </div>
     )}
 
     {/* Note Section */}
     {service.note && (
-      <div className="mt-4 text-xs text-primary/60 italic">
+      <div className="mt-4 text-sm text-background/80 italic">
         {service.note}
       </div>
     )}
@@ -201,7 +209,7 @@ export default function Services() {
     <motion.button
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/10 to-primary/15 text-primary rounded-lg hover:from-primary/15 hover:to-primary/20 transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
+      className="w-full px-6 py-3.5 bg-background text-white rounded-lg hover:bg-background/90 transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
     >
       Learn More
       <svg 
