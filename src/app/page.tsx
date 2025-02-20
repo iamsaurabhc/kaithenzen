@@ -375,7 +375,7 @@ export default function Home() {
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">Mindful Branding for Authentic Growth</h2>
               <p className="body-text text-primary/70 mb-6">
-              At the core of our philosophy is Kaizen, the Japanese principle of continuous improvement. Here, 'kai' (改) signifies transformation, and 'zen' (善) embodies simplicity and clarity. Your brand's unique essence ('kai') is the key to achieving clarity and purpose ('zen'), guiding your growth in alignment with your vision.
+              At the core of our philosophy is Kaizen, the Japanese principle of continuous improvement. Here, &apos;kai&apos; (改) signifies transformation, and &apos;zen&apos; (善) embodies simplicity and clarity. Your brand&apos;s unique essence (&apos;kai&apos;) is the key to achieving clarity and purpose (&apos;zen&apos;), guiding your growth in alignment with your vision.
               </p>
               <p className="body-text text-primary/70">
               At Kai then Zen, we believe that the essence of a powerful brand lies in its authenticity and connection. Our tailored strategies reflect your core values and resonate deeply with your audience, evoking trust and loyalty. Imagine transforming your vision into a compelling narrative that not only showcases who you are but also invites your customers to be part of your journey.
