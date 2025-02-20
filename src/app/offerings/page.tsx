@@ -69,7 +69,7 @@ const services: Service[] = [
     bestFor: "Visionary founders building a movement, not just a brand"
   },
   {
-    title: "Founder’s Vision Coaching",
+    title: "Founder's Vision Coaching",
     price: "$500 per session",
     duration: "Ongoing",
     description: "📌 Clarity, confidence, and leadership for purpose-driven founders.\n\n✅ Personalized 1:1 coaching for brand and leadership alignment\n✅ Overcome mindset blocks and refine your strategic vision\n✅ Actionable insights you can implement immediately",
@@ -82,7 +82,7 @@ const services: Service[] = [
     duration: "Half or Full Day",
     description: "📌 Unite your team around a clear brand mission.\n\n✅ Half-day or full-day workshops tailored to your brand\n✅ Strengthen internal brand alignment & messaging\n✅ Build a values-driven, cohesive culture",
     bestFor: "Small teams, creative agencies & startups",
-    note: "⚠️ Exclusive to Essence Discovery & Founder’s Coaching clients",
+    note: "⚠️ Exclusive to Essence Discovery & Founder's Coaching clients",
     exclusive: true
   }
 ];
@@ -109,7 +109,7 @@ export default function Services() {
           <div className="mb-8 mt-8 flex justify-center">
             <Link href="/">
               <Image 
-                src="/logo_new.png" 
+                src="/logo_beige.png" 
                 alt="Kai Then Zen Logo" 
                 className="h-48 sm:h-24 md:h-36 lg:h-48 w-auto"
                 width={800}
@@ -121,7 +121,7 @@ export default function Services() {
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
             <h1 className="heading-lg mb-6">Customized Offerings</h1>
             <p className="body-text text-primary/70">
-    With strategic clarity and mindful guidance, we help you refine your brand’s identity—transforming it into a magnetic force that resonates, inspires, and drives meaningful growth. <strong>By aligning your vision with your audience’s needs</strong>, we ensure your brand isn’t just seen but deeply felt, creating lasting impact and authentic connections.
+    With strategic clarity and mindful guidance, we help you refine your brand&apos;s identity—transforming it into a magnetic force that resonates, inspires, and drives meaningful growth. <strong>By aligning your vision with your audience&apos;s needs</strong>, we ensure your brand isn&apos;t just seen but deeply felt, creating lasting impact and authentic connections.
 </p>
           </motion.div>
         </div>
@@ -138,39 +138,39 @@ export default function Services() {
           <div className="flex flex-wrap gap-8 justify-center">
           {services.map((service) => (
   <motion.div
-    key={service.title}
-    variants={serviceCard}
-    className="relative bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-primary/5 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[360px]"
-  >
+  key={service.title}
+  variants={serviceCard}
+  className="relative bg-primary/10 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-primary/20 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[400px]"
+>
     {/* Header Section */}
     <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
       {service.exclusive && (
         <div className="absolute top-0 right-0">
-          <div className="px-2.5 py-1 bg-gradient-to-r from-primary/[0.03] to-primary/[0.08] rounded-full border border-primary/[0.05] shadow-sm">
-            <span className="text-[10px] sm:text-xs font-medium text-primary/70 whitespace-nowrap">Exclusive</span>
+          <div className="px-2.5 py-1 bg-gradient-to-r from-primary/10 to-primary/15 rounded-full border border-primary/20">
+            <span className="text-[10px] sm:text-xs font-medium text-primary/90 whitespace-nowrap">Exclusive</span>
           </div>
         </div>
       )}
       <h3 className="text-2xl font-medium text-primary mb-2">{service.title}</h3>
-      <div className="w-12 h-0.5 bg-primary/10 rounded-full" />
+      <div className="w-12 h-0.5 bg-primary/20 rounded-full" />
     </div>
 
     {/* Price/Duration Section */}
-    <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/[0.02] rounded-lg border border-primary/[0.03]">
+    <div className="flex flex-col gap-3 mb-6 p-4 bg-primary/10 rounded-lg border border-primary/15">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-primary/60 text-sm">Investment</span>
+        <span className="text-primary/80 text-sm">Investment</span>
         <span className="font-medium text-primary text-sm sm:text-base break-words">{service.price}</span>
       </div>
-      <div className="w-full h-px bg-primary/[0.05]" />
+      <div className="w-full h-px bg-primary/20" />
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-primary/60 text-sm">Timeline</span>
+        <span className="text-primary/80 text-sm">Timeline</span>
         <span className="font-medium text-primary text-sm sm:text-base break-words">{service.duration}</span>
       </div>
       {service.bundle && (
         <>
-          <div className="w-full h-px bg-primary/[0.05]" />
+          <div className="w-full h-px bg-primary/20" />
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-            <span className="text-primary/60 text-sm">Bundle</span>
+            <span className="text-primary/80 text-sm">Bundle</span>
             <span className="font-medium text-primary text-sm sm:text-base break-words">{service.bundle}</span>
           </div>
         </>
@@ -178,14 +178,14 @@ export default function Services() {
     </div>
 
     {/* Description */}
-    <p className="text-primary/70 text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
+    <p className="text-primary/90 text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
       {service.description}
     </p>
 
     {/* Best For Section */}
     {service.bestFor && (
-      <div className="mt-4 p-3 bg-primary/5 rounded-lg border border-primary/10 text-sm mb-4">
-        <span className="text-primary/70">🚀 Best for: </span>
+      <div className="mt-4 p-3 bg-primary/10 rounded-lg border border-primary/20 text-sm mb-4">
+        <span className="text-primary/80">🚀 Best for: </span>
         <span className="text-primary font-medium">{service.bestFor}</span>
       </div>
     )}
@@ -201,7 +201,7 @@ export default function Services() {
     <motion.button
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
-      className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/[0.05] to-primary/[0.08] text-primary rounded-lg hover:from-primary/[0.08] hover:to-primary/[0.12] transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
+      className="w-full px-6 py-3.5 bg-gradient-to-r from-primary/10 to-primary/15 text-primary rounded-lg hover:from-primary/15 hover:to-primary/20 transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
     >
       Learn More
       <svg 

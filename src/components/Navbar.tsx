@@ -14,13 +14,13 @@ const Navbar = () => {
   const backgroundColor = useTransform(
     scrollY,
     [0, 100],
-    ['rgba(250, 242, 237, 0)', 'rgba(250, 242, 237, 0.9)']
+    ['rgba(59, 74, 59, 0)', 'rgba(59, 74, 59, 0.9)']
   );
   
   const borderOpacity = useTransform(
     scrollY,
     [0, 100],
-    ['rgba(59, 49, 44, 0)', 'rgba(59, 49, 44, 0.1)']
+    ['rgba(244, 244, 240, 0)', 'rgba(244, 244, 240, 0.1)']
   );
 
   const logoOpacity = useTransform(
@@ -67,7 +67,7 @@ const Navbar = () => {
           >
             <Link href="/">
               <Image
-                src="/logo_new.png"
+                src="/logo_beige.png"
                 alt="Kai Then Zen Logo"
                 width={120}
                 height={40}

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: "Transform your vision with KaiThenZen, a mindful strategic branding studio inspired by balance and continuous growth. We craft authentic brand identities through strategic development and coaching.",
     images: [
       {
-        url: "https://kaithenzen.netlify.app/logo_new.png",
+        url: "https://kaithenzen.netlify.app/logo_beige.png",
         width: 800,
         height: 800,
         alt: "KaiThenZen Logo",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KaiThenZen | Mindful Brand Consultancy",
     description: "Transform your vision with KaiThenZen, a mindful strategic branding studio inspired by balance and continuous growth.",
-    images: ["https://kaithenzen.netlify.app/logo_new.png"],
+    images: ["https://kaithenzen.netlify.app/logo_beige.png"],
     creator: "@kaithenzen",
     site: "@kaithenzen",
   },
@@ -66,7 +66,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://use.typekit.net/[your-kit-code].css" />
         <link rel="stylesheet" href="https://use.typekit.net/[your-kit-code].css" />
       </head>
-      <body className="antialiased bg-background text-primary font-futura">
+      <body className="antialiased bg-background text-primary font-rasputin">
         {children}
       </body>
     </html>

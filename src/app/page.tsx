@@ -156,70 +156,27 @@ const TabView = ({ items, selectedIndex, onSelect }: {
   selectedIndex: number;
   onSelect: (index: number) => void;
 }) => {
-  const [scrollPosition, setScrollPosition] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  // Handle scroll buttons
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -200 : 200;
-      scrollContainerRef.current.scrollLeft += scrollAmount;
-      setScrollPosition(scrollContainerRef.current.scrollLeft);
-    }
-  };
-
   return (
-    <div className="relative w-full max-w-full">
-      {/* Scroll buttons - only show on mobile when content overflows */}
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 z-10 md:hidden">
-        <button
-          onClick={() => scroll('left')}
-          className={`p-2 rounded-full bg-background shadow-md ${
-            scrollPosition === 0 ? 'opacity-0' : 'opacity-100'
-          }`}
-          disabled={scrollPosition === 0}
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Scrollable container */}
-      <div 
-        ref={scrollContainerRef}
-        className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory gap-2 px-4 md:px-0 md:justify-center"
-      >
+    <div className="w-full max-w-full px-4 md:px-8 mb-12">
+      <div className="flex flex-wrap justify-center gap-4">
         {items.map((item, index) => (
           <motion.button
             key={item}
             variants={tabSlide}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             className={`
-              snap-start shrink-0 px-6 py-3 rounded-lg text-sm sm:text-base 
-              font-medium transition-colors whitespace-nowrap border
+              px-8 py-4 rounded-lg text-base md:text-lg
+              font-medium transition-all duration-300 border-2
               ${selectedIndex === index 
-                ? 'bg-primary text-background border-transparent' 
-                : 'bg-primary/5 text-primary hover:bg-primary/10 border-primary/10'}
+                ? 'bg-primary text-background border-transparent shadow-lg' 
+                : 'bg-primary/5 text-primary hover:bg-primary/10 border-primary/20'}
             `}
             onClick={() => onSelect(index)}
           >
             {item}
           </motion.button>
         ))}
-      </div>
-
-      {/* Right scroll button */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 z-10 md:hidden">
-        <button
-          onClick={() => scroll('right')}
-          className="p-2 rounded-full bg-background shadow-md"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
       </div>
     </div>
   );
@@ -270,7 +227,7 @@ export default function Home() {
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
             <div className="mb-8 mt-8">
               <Image 
-                src="/logo_new.png" 
+                src="/logo_beige.png" 
                 alt="Kai Then Zen Logo" 
                 className="h-56 sm:h-40 md:h-56 lg:h-72 w-auto"
                 width={800}
@@ -280,7 +237,7 @@ export default function Home() {
               />
             </div>
 
-            <motion.div variants={slideIn} className="mb-10" style={{ textTransform: 'uppercase', fontFamily: 'futura' }}>
+            <motion.div variants={slideIn} className="mb-10" style={{ textTransform: 'uppercase', fontFamily: 'rasputin', fontSize: '1.5rem', fontWeight: 'bold' }}>
               <span>
                 Mindful Branding
               </span>
@@ -290,7 +247,7 @@ export default function Home() {
               variants={textWriting}
               className="text-xl leading-relaxed mb-12 text-primary/70"
             >
-              {("Welcome to Kai then Zen - a brand rooted in the principles of balance and continuous improvement. Inspired by the Japanese concept of Kaizen, where 'kai' (改) signifies \"change\" and 'zen' (善) represents \"good\" or \"better,\" we are dedicated to helping our clients evolve with intention.")
+              {("Precision-crafted brand strategies rooted in mindfulness, authenticity, and sustainable growth — beyond visuals, built for impact.")
                 .split(' ')
                 .map((word, index) => (
                   <motion.span
@@ -318,24 +275,24 @@ export default function Home() {
                 Get Started
               </a>
               <a 
-                href="#contact" 
-                className="flex-1 max-w-[160px] px-4 sm:px-8 py-3 sm:py-4 bg-background border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors text-center text-sm sm:text-base font-medium"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const element = document.getElementById('contact');
-                  const headerOffset = 100; // Adjust this value as needed
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                    window.scrollTo({
-                      top: offsetPosition,
-                      behavior: 'smooth'
-                    });
-                  }
-                }}
-              >
-                Learn More
-              </a>
+              href="#contact" 
+              className="flex-1 max-w-[200px] px-4 sm:px-8 py-3 sm:py-4 bg-background border-2 border-primary/10 rounded-lg hover:border-primary/30 transition-colors text-center text-sm sm:text-base font-medium"
+              onClick={(e) => {
+                e.preventDefault();
+                const element = document.getElementById('contact');
+                const headerOffset = 100;
+                if (element) {
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                  });
+                }
+              }}
+            >
+              Learn More
+            </a>
             </motion.div>
           </div>
         </div>
@@ -485,7 +442,10 @@ export default function Home() {
               <br/>
               <p className="body-text text-primary/70">
 {/* Rooted in mindful, purpose-driven growth, we help brands evolve sustainably and authentically to create lasting impact.  */}
-At Kai then Zen, we go beyond consultancy - we are your partners in building brands that inspire and lead with purpose.
+{/* With deep market insights and compelling narratives, we craft strategies that resonate deeply and deliver cohesive, impactful brand experiences across all channels.
+<br/>
+<br/> */}
+Rooted in mindful, purpose-driven growth, we help brands evolve sustainably and authentically to create lasting impact. At Kai then Zen, we go beyond consultancy - we are your partners in building brands that inspire and lead with purpose.
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
@@ -539,7 +499,7 @@ At Kai then Zen, we go beyond consultancy - we are your partners in building bra
               
               <div className="flex flex-col gap-4">
                 <motion.a
-                  href="https://calendly.com/kaithenzen"
+                  href="https://app.reclaim.ai/m/pallabi-kaithenzen/discovery-meeting"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}

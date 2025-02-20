@@ -63,7 +63,7 @@ export default function About() {
                 className="relative w-28 h-28 md:w-56 md:h-56"
               >
                 <Image
-                  src="/logo_new.png"
+                  src="/logo_beige.png"
                   alt="Kai Then Zen Logo"
                   fill
                   className="object-contain"
@@ -82,7 +82,7 @@ export default function About() {
                 className="relative w-28 h-28 md:w-56 md:h-56 rounded-full overflow-hidden"
               >
                 <Image
-                  src="/pallabi.png"
+                  src="/pallabi.jpg"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"
@@ -169,7 +169,7 @@ export default function About() {
             <motion.div variants={cardReveal} className="order-1 md:order-2">
               <div className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">
                 <Image
-                  src="/pallabi.png"
+                  src="/pallabi.jpg"
                   alt="Pallabi Chatterjee"
                   fill
                   className="object-cover"

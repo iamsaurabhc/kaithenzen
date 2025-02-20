@@ -18,6 +18,7 @@ export default {
       fontFamily: {
         'bauhaus': ['ITC Bauhaus', 'sans-serif'],
         'futura': ['Futura', 'sans-serif'],
+        'rasputin': ['Rasputin', 'sans-serif'],
       },
       spacing: {
         'safe': 'env(safe-area-inset-top)'

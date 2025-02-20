@@ -22,7 +22,7 @@ interface CTAProps {
 export default function CTA({
   title = "Looking to elevate your brand?",
   description = "Reach out to explore how we can work together to shape your brand's future with tailored strategies and impactful growth.",
-  calendlyUrl = "https://calendly.com/kaithenzen",
+  calendlyUrl = "https://app.reclaim.ai/m/pallabi-kaithenzen/discovery-meeting",
   buttonText = "Schedule a Consultation"
 }: CTAProps) {
   return (

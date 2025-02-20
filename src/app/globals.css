@@ -2,12 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Rasputin';
+  src: url('/fonts/Rasputin.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 @layer base {
   :root {
-    --primary: #3b312c;
+    --primary: #F4F4F0;
     --secondary: #484278;
     --accent: #7a3625;
-    --background: #faf2ed;
+    --background: #3B4A3B;
     --dark-accent: #0c0349;
   }
 
@@ -24,17 +31,17 @@
   
   .heading-xl {
     @apply text-4xl md:text-5xl lg:text-6xl leading-tight;
-    font-family: 'ITC Bauhaus', sans-serif;
+    font-family: 'Rasputin', sans-serif;
   }
   
   .heading-lg {
     @apply text-3xl md:text-4xl lg:text-5xl leading-tight;
-    font-family: 'ITC Bauhaus', sans-serif;
+    font-family: 'Rasputin', sans-serif;
   }
   
   .body-text {
     @apply text-lg leading-relaxed;
-    font-family: 'Futura', sans-serif;
+    font-family: 'Rasputin', sans-serif;
   }
   
   .hero-background {
