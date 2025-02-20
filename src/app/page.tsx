@@ -359,10 +359,10 @@ export default function Home() {
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">Mindful Branding for Authentic Growth</h2>
               <p className="body-text text-primary/70 mb-6">
-              At the core of our philosophy is Kaizen, the Japanese principle of continuous improvement. Here, &apos;kai&apos; (改) signifies transformation, and &apos;zen&apos; (善) embodies simplicity and clarity. Your brand&apos;s unique essence (&apos;kai&apos;) is the key to achieving clarity and purpose (&apos;zen&apos;), guiding your growth in alignment with your vision.
+                Rooted in <strong>Kaizen</strong>—the art of continuous improvement—Kai then Zen uncovers your brand's unique essence (<strong>&apos;kai&apos;</strong>) as the key to achieving clarity and purpose (<strong>&apos;zen&apos;</strong>), guiding your growth in alignment with your vision.
               </p>
               <p className="body-text text-primary/70">
-              At Kai then Zen, we believe that the essence of a powerful brand lies in its authenticity and connection. Our tailored strategies reflect your core values and resonate deeply with your audience, evoking trust and loyalty. Imagine transforming your vision into a compelling narrative that not only showcases who you are but also invites your customers to be part of your journey.
+                We craft strategies that amplify authenticity, foster deep connections, and build lasting trust—ensuring your brand reflects its core values and resonates deeply with your audience. Through mindful consultancy, we help brands navigate transformative growth, shaping authentic stories that drive impact and lasting success.
               </p>
             </motion.div>
           </motion.div>
@@ -472,7 +472,7 @@ export default function Home() {
 {/* With deep market insights and compelling narratives, we craft strategies that resonate deeply and deliver cohesive, impactful brand experiences across all channels.
 <br/>
 <br/> */}
-Rooted in mindful, purpose-driven growth, we help brands evolve sustainably and authentically to create lasting impact. At Kai then Zen, we go beyond consultancy - we are your partners in building brands that inspire and lead with purpose.
+{/* Rooted in mindful, purpose-driven growth, we help brands evolve sustainably and authentically to create lasting impact. At Kai then Zen, we go beyond consultancy - we are your partners in building brands that inspire and lead with purpose. */}
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="relative aspect-[4/5] w-full max-w-md mx-auto rounded-2xl overflow-hidden">

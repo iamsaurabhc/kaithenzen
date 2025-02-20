@@ -118,7 +118,7 @@ export default function About() {
           >
             <motion.div variants={cardReveal} className="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden">
               <Image
-                src="/new.png"
+                src="/new-pic.jpg"
                 alt="Pallabi Chatterjee"
                 fill
                 className="object-cover"
@@ -129,16 +129,14 @@ export default function About() {
               <h2 className="heading-lg mb-8">Our Story</h2>
               <div className="space-y-6">
                 <p className="body-text text-primary/70">
-                  Kai Then Zen was born from a vision to transform how brands connect with their 
-                  audience. Drawing inspiration from the Japanese concept of Kaizen, where &apos;kai&apos; 
-                  signifies &apos;change&apos; and &apos;zen&apos; (善) represents &apos;good&apos; or &apos;better,&apos; 
-                  we embrace the philosophy of continuous improvement in everything we do.
+                  Kai then Zen was born from a vision to transform how brands connect with their 
+                  audience. Inspired by <strong>Kaizen</strong>—where <strong>&apos;kai&apos;</strong> means change and 
+                  <strong>&apos;zen&apos; (善)</strong> represents better—we embrace continuous improvement in all we do.
                 </p>
                 <p className="body-text text-primary/70">
-                  With over a decade of experience in brand strategy and development, we&apos;ve helped 
-                  numerous businesses discover their authentic voice and create meaningful connections 
-                  with their audience. Our approach combines strategic thinking with mindful practices, 
-                  ensuring that each brand we work with develops in a sustainable and purposeful way.
+                  For more than a decade, we&apos;ve helped businesses uncover their authentic voice and build 
+                  meaningful connections. Our approach blends strategy with mindful practices, ensuring 
+                  sustainable and purposeful brand growth.
                 </p>
               </div>
             </motion.div>

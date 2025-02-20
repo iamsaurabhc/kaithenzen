@@ -121,7 +121,7 @@ export default function Services() {
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
             <h1 className="heading-lg mb-6">Customized Offerings</h1>
             <p className="body-text text-primary/70">
-    With strategic clarity and mindful guidance, we help you refine your brand&apos;s identity—transforming it into a magnetic force that resonates, inspires, and drives meaningful growth. <strong>By aligning your vision with your audience&apos;s needs</strong>, we ensure your brand isn&apos;t just seen but deeply felt, creating lasting impact and authentic connections.
+    <strong>By aligning your vision with your audience&apos;s needs</strong>, we ensure your brand isn&apos;t just seen but deeply felt, creating lasting impact and authentic connections.
 </p>
           </motion.div>
         </div>
