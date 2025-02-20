@@ -200,7 +200,7 @@ export default function Services() {
 
     {/* Note Section */}
     {service.note && (
-      <div className="mt-4 text-sm text-background/80 italic">
+      <div className="mt-4 text-sm text-background italic pb-4">
         {service.note}
       </div>
     )}

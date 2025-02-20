@@ -54,7 +54,7 @@ export default function ServiceModal({ service, isVisible }: ServiceModalProps) 
             </div>
           </div>
 
-          <p className="text-background text-base leading-relaxed mb-8">
+          <p className="text-background text-base leading-relaxed mb-8 whitespace-pre-line">
             {service.description}
           </p>
 

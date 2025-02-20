@@ -76,10 +76,27 @@ export default function About() {
               <motion.div
                 key={index}
                 variants={cardReveal}
-                className="bg-background p-8 rounded-2xl"
+                className="bg-background p-8 rounded-2xl border border-primary/10 relative"
               >
-                <h3 className="text-xl font-medium mb-4">{value.title}</h3>
-                <p className="text-primary/70">{value.description}</p>
+                {/* Top decorative line */}
+                <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0" />
+                
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center border border-primary/10">
+                      <span className="text-sm font-medium text-primary/70">{index + 1}</span>
+                    </div>
+                    <h3 className="text-xl font-medium">{value.title}</h3>
+                  </div>
+                  
+                  {/* Divider */}
+                  <div className="w-12 h-px bg-primary/10" />
+                  
+                  <p className="text-primary/70">{value.description}</p>
+                </div>
+                
+                {/* Bottom decorative line */}
+                <div className="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0" />
               </motion.div>
             ))}
           </motion.div>
@@ -143,14 +160,14 @@ export default function About() {
             className="grid md:grid-cols-2 gap-12 items-center"
           >
             <motion.div variants={cardReveal} className="order-2 md:order-1">
-              <h2 className="heading-lg mb-8">About Our Founder</h2>
+              <h2 className="heading-lg mb-8">About Me</h2>
               <p className="body-text text-primary/70 mb-6">
-              Pallabi is a strategic branding expert with over a decade of experience in transforming visionary ideas into powerful, growth-driven brand strategies. With a strong belief that every brand has a unique story waiting to be told, Pallabi specializes in turning these stories into actionable strategies that drive growth. At Kai then Zen, her approach combines research, storytelling, and deep audience insights to craft brand identities that resonate emotionally and strategically.
+                I&apos;m a strategic branding expert with over a decade of experience transforming visionary ideas into powerful, growth-driven brand strategies. I believe every brand has a unique story waiting to be told, and I specialize in turning these stories into actionable strategies that drive impact and sustainable growth.
               </p>
               <p className="body-text text-primary/70">
-              Each day, Pallabi leads our team to dive into market research, collaborate with clients, and refine brand stories. Whether facilitating workshops, analyzing trends, or working with creative teams, our focus stays on delivering clarity and measurable results.
-            <br/><br/>
-              We help brands navigate transformative growth, crafting authentic stories that drive impact and align with their core values to achieve lasting success.
+                At <strong>Kai then Zen</strong>, my approach combines storytelling, audience insights, and strategic research to craft brand identities that resonate both emotionally and strategically. Whether facilitating workshops, analyzing trends, or collaborating with creative teams, my focus is on delivering clarity, alignment, and measurable results.
+              <br/><br/>
+                I help brands navigate transformative growth by shaping authentic stories that foster connection, reinforce core values, and drive lasting success.
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="order-1 md:order-2">

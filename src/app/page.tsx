@@ -120,33 +120,60 @@ const tabSlide = {
 const services = [
   {
     title: "Rapid Clarity Intensive",
-    price: "Starting at $2,500",
-    duration: "3–5 Weeks",
-    description: "A fast-paced, results-driven workshop-based collaboration that helps you achieve immediate clarity on your brand's identity, messaging, and direction. Perfect for businesses seeking quick transformative solutions and actionable next steps."
+    price: "Starting at $5,000",
+    duration: "3–5 weeks",
+    description: `📌 Get crystal-clear on your brand identity, positioning, and messaging—fast.
+
+✅ Personalized brand clarity report + action plan
+✅ Focused 1:1 strategy sessions
+✅ Walk away with an actionable roadmap`,
+    bestFor: "Entrepreneurs at a pivot point, launching, or rebranding"
   },
   {
     title: "Sustainable Growth Blueprint",
-    price: "Starting at $6,000",
-    duration: "8–12 Weeks",
-    description: "A strategic, long-term blueprint that integrates your brand's purpose and growth goals, providing actionable steps for sustainable development, market positioning, and customer engagement."
+    price: "Starting at $8,500",
+    duration: "8–12 weeks",
+    description: `📌 A roadmap for long-term brand success and intentional growth.
+
+✅ Develop your sustainable brand strategy
+✅ Define positioning for consistent market traction
+✅ Clear action steps for long-term brand alignment`,
+    bestFor: "Scaling founders who want growth with purpose"
   },
   {
     title: "Essence Discovery Experience",
-    price: "Starting at $8,000",
-    duration: "10–16 Weeks",
-    description: "Dive deep into the heart of your brand with a comprehensive discovery process. Uncover your brand's core values, mission, and unique voice to create a compelling and authentic brand identity."
+    price: "Starting at $12,000",
+    duration: "10–16 weeks",
+    description: `📌 Uncover the soul of your brand and turn it into a powerful narrative.
+
+✅ Deep-dive brand exploration & storytelling
+✅ Define your core mission, values, and voice
+✅ Comprehensive brand identity framework`,
+    bestFor: "Visionary founders building a movement, not just a brand"
   },
   {
     title: "Founder's Vision Coaching",
-    price: "Starting at $300/session",
+    price: "$500 per session",
     duration: "Ongoing",
-    description: "Personalized coaching to help founders and leaders align their vision with their business growth, mindset, and leadership style with a holistic touchpoints framework. Tailored sessions designed to empower you to lead your brand with clarity and purpose."
+    description: `📌 Clarity, confidence, and leadership for purpose-driven founders.
+
+✅ Personalized 1:1 coaching for brand and leadership alignment
+✅ Overcome mindset blocks and refine your strategic vision
+✅ Actionable insights you can implement immediately`,
+    bestFor: "Founders seeking clarity and confidence to lead",
+    bundle: "5-session pack for $2,500"
   },
   {
     title: "Team Vision Integration",
-    price: "$3,000 per half-day",
-    duration: "Half-day or Full-day",
-    description: "Exclusive, hands-on workshops designed to bring your team into alignment with your brand's mission, vision, and values. Foster a cohesive and empowering team culture that drives your brand forward with purpose and unity.",
+    price: "$4,500 (Half-day)",
+    duration: "Half or Full Day",
+    description: `📌 Unite your team around a clear brand mission.
+
+✅ Half-day or full-day workshops tailored to your brand
+✅ Strengthen internal brand alignment & messaging
+✅ Build a values-driven, cohesive culture`,
+    bestFor: "Small teams, creative agencies & startups",
+    note: "⚠️ Exclusive to Essence Discovery & Founder's Coaching clients",
     exclusive: true
   }
 ];
@@ -297,7 +324,7 @@ export default function Home() {
           </div>
         </div>
 
-        <motion.div 
+        {/* <motion.div 
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
@@ -305,7 +332,7 @@ export default function Home() {
           <div className="w-5 h-8 border-2 border-primary/20 rounded-full flex justify-center">
             <div className="w-1 h-2 bg-primary/40 rounded-full mt-2" />
           </div>
-        </motion.div>
+        </motion.div> */}
       </motion.section>
 
       {/* The Heart of Our Brand Section */}
