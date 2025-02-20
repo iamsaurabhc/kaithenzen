@@ -40,65 +40,52 @@ export default function About() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero Section */}
-      <motion.section 
+      {/* Values Section */}
+      <motion.section
         initial="hidden"
-        animate="visible"
-        className="pt-32 pb-16 relative overflow-hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="py-16 bg-primary/5 mt-32"
       >
-        {/* Add background with animation */}
-        <div 
-          className="absolute inset-0 bg-[url('/new.png')] bg-cover bg-center bg-no-repeat opacity-10"
-          style={{
-            animation: 'zoomInOut 20s cubic-bezier(0.4, 0, 0.2, 1) infinite'
-          }}
-        />
+        <div className="container-custom">
+          <motion.div variants={fadeIn} className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="heading-lg mb-6">Our Values</h2>
+            <p className="body-text text-primary/70">
+              These core principles guide our approach to brand development and client relationships.
+            </p>
+          </motion.div>
 
-        <div className="container-custom relative z-10">
-          <motion.div variants={fadeIn} className="max-w-4xl mx-auto">
-            <div className="flex flex-row items-center justify-center gap-4 md:gap-12 mb-8">
-              {/* Logo Image */}
-              <motion.div 
-                variants={cardReveal} 
-                className="relative w-28 h-28 md:w-56 md:h-56"
+          <motion.div 
+            variants={staggerContainer}
+            className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          >
+            {[
+              {
+                title: "Mindful Growth",
+                description: "We believe in intentional, sustainable development that aligns with your brand's core values and long-term vision."
+              },
+              {
+                title: "Authentic Connection",
+                description: "Creating genuine relationships between brands and their audiences through honest, meaningful communication."
+              },
+              {
+                title: "Continuous Evolution",
+                description: "Embracing the journey of constant improvement and adaptation in response to changing market dynamics."
+              }
+            ].map((value, index) => (
+              <motion.div
+                key={index}
+                variants={cardReveal}
+                className="bg-background p-8 rounded-2xl"
               >
-                <Image
-                  src="/logo_beige.png"
-                  alt="Kai Then Zen Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
+                <h3 className="text-xl font-medium mb-4">{value.title}</h3>
+                <p className="text-primary/70">{value.description}</p>
               </motion.div>
-
-              {/* Cross Symbol */}
-              <div className="text-primary/30 text-2xl md:text-6xl font-light">
-                ×
-              </div>
-
-              {/* Pallabi's Image */}
-              <motion.div 
-                variants={cardReveal} 
-                className="relative w-28 h-28 md:w-56 md:h-56 rounded-full overflow-hidden"
-              >
-                <Image
-                  src="/pallabi.jpg"
-                  alt="Pallabi Chatterjee"
-                  fill
-                  className="object-cover"
-                />
-              </motion.div>
-            </div>
-            
-            <div className="text-center">
-              <p className="body-text text-primary/70">
-                Transforming visionary ideas into powerful brand identities through mindful consultancy 
-                and continuous improvement.
-              </p>
-            </div>
+            ))}
           </motion.div>
         </div>
       </motion.section>
+
 
       {/* Main Content */}
       <motion.section
@@ -207,52 +194,6 @@ export default function About() {
                 </motion.div>
               </div>
             </motion.div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Values Section */}
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-16 bg-primary/5"
-      >
-        <div className="container-custom">
-          <motion.div variants={fadeIn} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="heading-lg mb-6">Our Values</h2>
-            <p className="body-text text-primary/70">
-              These core principles guide our approach to brand development and client relationships.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"
-          >
-            {[
-              {
-                title: "Mindful Growth",
-                description: "We believe in intentional, sustainable development that aligns with your brand's core values and long-term vision."
-              },
-              {
-                title: "Authentic Connection",
-                description: "Creating genuine relationships between brands and their audiences through honest, meaningful communication."
-              },
-              {
-                title: "Continuous Evolution",
-                description: "Embracing the journey of constant improvement and adaptation in response to changing market dynamics."
-              }
-            ].map((value, index) => (
-              <motion.div
-                key={index}
-                variants={cardReveal}
-                className="bg-background p-8 rounded-2xl"
-              >
-                <h3 className="text-xl font-medium mb-4">{value.title}</h3>
-                <p className="text-primary/70">{value.description}</p>
-              </motion.div>
-            ))}
           </motion.div>
         </div>
       </motion.section>
