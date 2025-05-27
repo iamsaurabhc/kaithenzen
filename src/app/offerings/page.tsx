@@ -6,6 +6,7 @@ import Image from 'next/image';
 import CTA from '@/components/CTA';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { useState } from 'react';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -16,76 +17,148 @@ const fadeIn = {
   }
 };
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
-
-const serviceCard = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' }
-  }
-};
-
-interface Service {
+interface Offering {
+  key: string;
   title: string;
-  price: string;
-  duration: string;
+  subtitle: string;
   description: string;
-  bestFor?: string;
-  bundle?: string;
-  note?: string;
-  exclusive?: boolean;
+  content: JSX.Element;
 }
 
-const services: Service[] = [
+const offerings: Offering[] = [
   {
-    title: "Rapid Clarity Intensive",
-    price: "Starting at $5,000",
-    duration: "3–5 weeks",
-    description: "📌 Get crystal-clear on your brand identity, positioning, and messaging—fast.\n\n✅ Personalized brand clarity report + action plan\n✅ Focused 1:1 strategy sessions\n✅ Walk away with an actionable roadmap",
-    bestFor: "Entrepreneurs at a pivot point, launching, or rebranding"
+    key: 'kai-flow-studio',
+    title: 'The Kai Flow Studio',
+    subtitle: 'Brand Foundations & Product Clarity',
+    description: 'For visionary founders building meaningful brands.',
+    content: (
+      <div className="space-y-6">
+        <p className="text-gray-900 text-base">
+          A guided brand development experience for those ready to build from the inside out. We help you clarify your message, align your offer, and create a brand that feels as good as it functions through intensive worksheets.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* What's Included Card */}
+          <div className="bg-white rounded-xl w-full shadow-md p-6 border border-background/10 align-center">
+            {/* <h4 className="font-semibold text-lg mb-3 text-gray-900">💼 What&apos;s Included:</h4> */}
+            <ul className="list-disc pl-5 space-y-2 text-gray-900">
+              <li><b>Vision &amp; Essence Discovery Workbook</b><br /><span className="text-gray-800">Uncover what you&apos;re truly here to build — and why it matters.</span></li>
+              <li><b>Founder–Product Alignment Map</b><br /><span className="text-gray-800">Align your personal voice with the heart of your offer.</span></li>
+              <li><b>Audience Persona Canvas</b><br /><span className="text-gray-800">Clarify exactly who you&apos;re speaking to — and how to connect with them.</span></li>
+            </ul>
+          </div>
+          {/* Optional Add-ons Card */}
+          <div className="bg-white rounded-xl w-full shadow-md p-6 border border-background/10 align-center flex flex-col">
+            {/* <span className="font-medium text-gray-900 mb-3">Optional Add-ons:</span> */}
+            <ul className="list-disc pl-5 space-y-2 text-gray-900">
+              <li><b>Offer Suite Sketchpad</b><br /><span className="text-gray-800">Refine your core offerings, pricing structure, and delivery strategy.</span></li>
+              <li><b>Brand Pillars Framework</b><br /><span className="text-gray-800">Establish your values, voice, and market position with intention.</span></li>
+              <li><b>Narrative Starter Pack</b><br /><span className="text-gray-800">Lay the foundation for origin stories, impact narratives, and content strategy.</span></li>
+            </ul>
+            <div className="mt-auto" />
+          </div>
+          <div className="bg-background/5 w-auto max-w-xl rounded-xl border border-background/10 p-4">
+          <span className="font-medium text-gray-900">📍Perfect For:</span>
+          <span className="text-gray-900 ml-2">Founders recalibrating or starting with purpose.</span>
+        </div>
+        <div className="flex justify-start mt-2">
+          <a href="#" className="inline-block px-6 py-3 bg-background text-white rounded-lg shadow hover:bg-background/90 transition-all font-medium">Start with a Brand Clarity Call</a>
+        </div>
+        </div>
+      </div>
+    )
   },
   {
-    title: "Sustainable Growth Blueprint",
-    price: "Starting at $8,500",
-    duration: "8–12 weeks",
-    description: "📌 A roadmap for long-term brand success and intentional growth.\n\n✅ Develop your sustainable brand strategy\n✅ Define positioning for consistent market traction\n✅ Clear action steps for long-term brand alignment",
-    bestFor: "Scaling founders who want growth with purpose"
-  },
-  {
-    title: "Essence Discovery Experience",
-    price: "Starting at $12,000",
-    duration: "10–16 weeks",
-    description: "📌 Uncover the soul of your brand and turn it into a powerful narrative.\n\n✅ Deep-dive brand exploration & storytelling\n✅ Define your core mission, values, and voice\n✅ Comprehensive brand identity framework",
-    bestFor: "Visionary founders building a movement, not just a brand"
-  },
-  {
-    title: "Founder's Vision Coaching",
-    price: "$500 per session",
-    duration: "Ongoing",
-    description: "📌 Clarity, confidence, and leadership for purpose-driven founders.\n\n✅ Personalized 1:1 coaching for brand and leadership alignment\n✅ Overcome mindset blocks and refine your strategic vision\n✅ Actionable insights you can implement immediately",
-    bestFor: "Founders seeking clarity and confidence to lead",
-    bundle: "5-session pack for $2,500"
-  },
-  {
-    title: "Team Vision Integration",
-    price: "$4,500 (Half-day)",
-    duration: "Half or Full Day",
-    description: "📌 Unite your team around a clear brand mission.\n\n✅ Half-day or full-day workshops tailored to your brand\n✅ Strengthen internal brand alignment & messaging\n✅ Build a values-driven, cohesive culture",
-    bestFor: "Small teams, creative agencies & startups",
-    note: "⚠️ Exclusive to Essence Discovery & Founder's Coaching clients",
-    exclusive: true
+    key: 'expansion-lab',
+    title: 'The Expansion Lab',
+    subtitle: 'Leadership, Culture, and Scalable Strategy',
+    description: 'For founders and conscious leaders scaling with strategy and soul.',
+    content: (
+      <div className="space-y-6">
+        <p className="text-gray-900 text-base">
+          This modular suite supports growth — of your business, your team, and your leadership. Designed for the new era of business, where <b>connection, trust, and resonance</b> drive performance.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* 1:1 Strategic Intensives */}
+          <div className="bg-white rounded-xl shadow-md p-6 border border-background/10 flex flex-col">
+            <h4 className="font-semibold text-lg mb-2 text-gray-900">1:1 Strategic Intensives</h4>
+            <p className="text-gray-900 mb-6">High-impact sessions to help you scale with clarity and integrity.</p>
+            <div className="flex flex-wrap gap-3 mt-1 mb-3">
+              {[
+                'Pitch Audit Desk + Strategic Narrative',
+                'Authentic Leadership Embodiment',
+                'Vision-Led Launch & Campaign Map',
+              ].map((item, idx) => (
+                <span
+                  key={idx}
+                  className="inline-block bg-primary/10 text-black font-medium px-4 py-2 rounded-full text-sm shadow-sm border border-primary/10 whitespace-nowrap"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+            <a href="#" className="mt-auto inline-block px-5 py-2.5 bg-background text-white rounded-lg shadow hover:bg-background/90 transition-all font-medium text-center">Book a Discovery Intensive</a>
+          </div>
+          {/* Masterclasses & Team Workshops */}
+          <div className="bg-white rounded-xl shadow-md p-6 border border-background/10 flex flex-col">
+            <h4 className="font-semibold text-lg mb-2 text-gray-900">Team Workshops</h4>
+            <p className="text-gray-900 mb-6">Create shared alignment, energize and deepen your culture from within.</p>
+            <div className="flex flex-wrap gap-3 mt-1 mb-3">
+              {[
+                'Brand-Led Team Alignment Workshop',
+                'Purpose-Driven Campaign Planning',
+                'Culture-Building with Brand Values'
+              ].map((item, idx) => (
+                <span
+                  key={idx}
+                  className="inline-block bg-primary/10 text-black font-medium px-4 py-2 rounded-full text-sm shadow-sm border border-primary/10 whitespace-nowrap"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+            <a href="#" className="mt-5 inline-block px-5 py-2.5 bg-background text-white rounded-lg shadow hover:bg-background/90 transition-all font-medium text-center">Book a Workshop</a>
+          </div>
+        </div>
+      </div>
+    )
   }
 ];
+
+function Accordion({ offerings }: { offerings: Offering[] }) {
+  const [openIndex, setOpenIndex] = useState<number>(0);
+  return (
+    <div className="space-y-6">
+      {offerings.map((offering: Offering, idx: number) => (
+        <div key={offering.key} className="rounded-2xl shadow-lg border border-background/10 bg-white overflow-hidden">
+          <button
+            className={`w-full flex items-center justify-between px-6 py-5 text-left focus:outline-none transition-colors duration-200 ${openIndex === idx ? 'bg-background/5' : 'bg-white'}`}
+            onClick={() => setOpenIndex(idx === openIndex ? -1 : idx)}
+            aria-expanded={openIndex === idx}
+            aria-controls={`offering-panel-${offering.key}`}
+          >
+            <div>
+              <h2 className="text-xl font-semibold text-gray-900 mb-1">{offering.title}</h2>
+              <span className="text-gray-700 text-base">{offering.subtitle}</span>
+            </div>
+            <svg className={`w-6 h-6 ml-4 transition-transform ${openIndex === idx ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div
+            id={`offering-panel-${offering.key}`}
+            className={`transition-all duration-300 px-6 ${openIndex === idx ? 'max-h-[2000px] py-6 opacity-100' : 'max-h-0 py-0 opacity-0'} overflow-hidden`}
+            aria-hidden={openIndex !== idx}
+          >
+            <div>
+              <p className="text-gray-900 mb-4">{offering.description}</p>
+              {offering.content}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Services() {
   return (
@@ -121,116 +194,18 @@ export default function Services() {
           <motion.div variants={fadeIn} className="max-w-3xl mx-auto text-center">
             <h1 className="heading-lg mb-6">Customized Offerings</h1>
             <p className="body-text text-primary/70">
-    <strong>By aligning your vision with your audience&apos;s needs</strong>, we ensure your brand isn&apos;t just seen but deeply felt, creating lasting impact and authentic connections.
-</p>
+              <strong>By aligning your vision with your audience&apos;s needs</strong>, we ensure your brand isn&apos;t just seen but deeply felt, creating lasting impact and authentic connections.
+            </p>
           </motion.div>
         </div>
       </motion.section>
 
-      {/* Services Grid */}
-      <motion.section
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer}
-        className="py-16 bg-background"
-      >
+      {/* Offerings Accordion */}
+      <section className="py-16 bg-background">
         <div className="container-custom">
-          <div className="flex flex-wrap gap-8 justify-center">
-          {services.map((service) => (
-  <motion.div
-  key={service.title}
-  variants={serviceCard}
-  className="relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-background/10 flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[400px]"
->
-    {/* Header Section */}
-    <div className="mb-6 relative pr-[72px] sm:pr-[84px]">
-      {service.exclusive && (
-        <div className="absolute top-0 right-0">
-          <div className="px-2.5 py-1 bg-gradient-to-r from-background/10 to-background/20 rounded-full border border-background/20">
-            <span className="text-[10px] sm:text-xs font-medium text-background whitespace-nowrap">
-              Exclusive
-            </span>
-          </div>
+          <Accordion offerings={offerings} />
         </div>
-      )}
-      <h3 className="text-2xl font-medium text-background mb-2">{service.title}</h3>
-      <div className="w-12 h-0.5 bg-background/20 rounded-full" />
-    </div>
-
-    {/* Price/Duration Section */}
-    <div className="flex flex-col gap-3 mb-6 p-4 bg-background/5 rounded-lg border border-background/20">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-background text-sm">Investment</span>
-        <span className="font-medium text-background text-sm sm:text-base break-words">
-          {service.price}
-        </span>
-      </div>
-      <div className="w-full h-px bg-background/20" />
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-        <span className="text-background text-sm">Timeline</span>
-        <span className="font-medium text-background text-sm sm:text-base break-words">
-          {service.duration}
-        </span>
-      </div>
-      {service.bundle && (
-        <>
-          <div className="w-full h-px bg-background/20" />
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-            <span className="text-background text-sm">Bundle</span>
-            <span className="font-medium text-background text-sm sm:text-base break-words">
-              {service.bundle}
-            </span>
-          </div>
-        </>
-      )}
-    </div>
-
-    {/* Description */}
-    <p className="text-background text-sm leading-relaxed mb-8 flex-grow whitespace-pre-line">
-      {service.description}
-    </p>
-
-    {/* Best For Section */}
-    {service.bestFor && (
-      <div className="mt-4 p-3 bg-background/5 rounded-lg border border-background/20 text-sm mb-4">
-        <span className="text-background">🚀 Best for: </span>
-        <span className="text-background font-medium">{service.bestFor}</span>
-      </div>
-    )}
-
-    {/* Note Section */}
-    {service.note && (
-      <div className="mt-4 text-sm text-background italic pb-4">
-        {service.note}
-      </div>
-    )}
-
-    {/* Action Button */}
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className="w-full px-6 py-3.5 bg-background text-white rounded-lg hover:bg-background/90 transition-all duration-300 text-sm font-medium flex items-center justify-center gap-2"
-    >
-      Learn More
-      <svg 
-        className="w-4 h-4 transition-transform group-hover:translate-x-1" 
-        fill="none" 
-        stroke="currentColor" 
-        viewBox="0 0 24 24"
-      >
-        <path 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          strokeWidth={2} 
-          d="M9 5l7 7-7 7"
-        />
-      </svg>
-    </motion.button>
-  </motion.div>
-))}
-          </div>
-        </div>
-      </motion.section>
+      </section>
 
       {/* CTA Section */}
       <CTA />

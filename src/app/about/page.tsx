@@ -41,68 +41,16 @@ export default function About() {
       <Navbar />
 
       {/* Values Section */}
-      <motion.section
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-16 bg-primary/5 mt-32"
-      >
-        <div className="container-custom">
-          <motion.div variants={fadeIn} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="heading-lg mb-6">Our Values</h2>
-            <p className="body-text text-primary/70">
-              These core principles guide our approach to brand development and client relationships.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            variants={staggerContainer}
-            className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto"
-          >
-            {[
-              {
-                title: "Mindful Growth",
-                description: "We believe in intentional, sustainable development that aligns with your brand's core values and long-term vision."
-              },
-              {
-                title: "Authentic Connection",
-                description: "Creating genuine relationships between brands and their audiences through honest, meaningful communication."
-              },
-              {
-                title: "Continuous Evolution",
-                description: "Embracing the journey of constant improvement and adaptation in response to changing market dynamics."
-              }
-            ].map((value, index) => (
-              <motion.div
-                key={index}
-                variants={cardReveal}
-                className="bg-background p-8 rounded-2xl border border-primary/10 relative"
-              >
-                {/* Top decorative line */}
-                <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0" />
-                
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center border border-primary/10">
-                      <span className="text-sm font-medium text-primary/70">{index + 1}</span>
-                    </div>
-                    <h3 className="text-xl font-medium">{value.title}</h3>
-                  </div>
-                  
-                  {/* Divider */}
-                  <div className="w-12 h-px bg-primary/10" />
-                  
-                  <p className="text-primary/70">{value.description}</p>
-                </div>
-                
-                {/* Bottom decorative line */}
-                <div className="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-primary/0 via-primary/10 to-primary/0" />
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.section>
-
+      <div className="flex justify-center items-center py-16 bg-primary/5 mt-32">
+        <Image
+          src="/vv.png"
+          alt="Kai then Zen Values Visual"
+          width={1920}
+          height={1080}
+          className="rounded-2xl shadow-lg w-full max-w-5xl h-auto object-contain"
+          priority
+        />
+      </div>
 
       {/* Main Content */}
       <motion.section
@@ -114,16 +62,8 @@ export default function About() {
         <div className="container-custom">
           <motion.div 
             variants={staggerContainer}
-            className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto"
+            className="items-center max-w-6xl mx-auto"
           >
-            <motion.div variants={cardReveal} className="relative aspect-square w-full max-w-md mx-auto rounded-2xl overflow-hidden">
-              <Image
-                src="/new-pic.jpg"
-                alt="Pallabi Chatterjee"
-                fill
-                className="object-cover"
-              />
-            </motion.div>
             
             <motion.div variants={cardReveal}>
               <h2 className="heading-lg mb-8">Our Story</h2>
