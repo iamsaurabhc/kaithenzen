@@ -69,14 +69,13 @@ export default function About() {
               <h2 className="heading-lg mb-8">Our Story</h2>
               <div className="space-y-6">
                 <p className="body-text text-primary/70">
-                  Kai then Zen was born from a vision to transform how brands connect with their 
-                  audience. Inspired by <strong>Kaizen</strong>—where <strong>&apos;kai&apos;</strong> means change and 
-                  <strong>&apos;zen&apos; (善)</strong> represents better—we embrace continuous improvement in all we do.
+                  Kai Then Zen™ was born from a year of deep listening, to founders, creatives, and visionary leaders around the world. The message was clear: they didn&apos;t need more marketing. They needed <strong>clarity</strong>.
                 </p>
                 <p className="body-text text-primary/70">
-                  For more than a decade, we&apos;ve helped businesses uncover their authentic voice and build 
-                  meaningful connections. Our approach blends strategy with mindful practices, ensuring 
-                  sustainable and purposeful brand growth.
+                  That insight sparked <strong>The Kai Flow™</strong> - <em>a founder-first, clarity-driven</em> branding framework that guides leaders back to the soul of their brand. Rooted in strategy, story, and self-awareness, The Kai Flow™ turns vision into voice and values into impact.
+                </p>
+                <p className="body-text text-primary/70">
+                  It anchors every offering in our suite and helps you get clear on what you&apos;re building, why it matters, and how to communicate it with intention.
                 </p>
               </div>
             </motion.div>
@@ -98,14 +97,14 @@ export default function About() {
             className="grid md:grid-cols-2 gap-12 items-center"
           >
             <motion.div variants={cardReveal} className="order-2 md:order-1">
-              <h2 className="heading-lg mb-8">About Me</h2>
+              <h2 className="heading-lg mb-8">Meet the Founder</h2>
               <p className="body-text text-primary/70 mb-6">
-                I&apos;m a strategic branding expert with over a decade of experience transforming visionary ideas into powerful, growth-driven brand strategies. I believe every brand has a unique story waiting to be told, and I specialize in turning these stories into actionable strategies that drive impact and sustainable growth.
+                Hi, I&apos;m Pallabi! - brand strategist, storyteller, and founder of Kai Then Zen™. I partner with thoughtful, mission-led founders to bring clarity to their voice, strength to their positioning, and intention to their brand strategy.
               </p>
               <p className="body-text text-primary/70">
-                At <strong>Kai then Zen</strong>, my approach combines storytelling, audience insights, and strategic research to craft brand identities that resonate both emotionally and strategically. Whether facilitating workshops, analyzing trends, or collaborating with creative teams, my focus is on delivering clarity, alignment, and measurable results.
-              <br/><br/>
-                I help brands navigate transformative growth by shaping authentic stories that foster connection, reinforce core values, and drive lasting success.
+                My work is guided by <strong>The Kai Flow™</strong> - a clarity-first framework that helps founders lead their brand from the inside out, with alignment and impact.
+                <br/><br/>
+                At the heart of it all: strategy, story, and self-awareness - so your message feels as true as it sounds.
               </p>
             </motion.div>
             <motion.div variants={cardReveal} className="order-1 md:order-2">
